@@ -193,4 +193,8 @@ if not DEBUG:
     
 
     # Trust the ngrok secure link for form submissions
-CSRF_TRUSTED_ORIGINS = ['https://keg-confident-slouchy.ngrok-free.dev']
+CSRF_TRUSTED_ORIGINS = [
+    'https://keg-confident-slouchy.ngrok-free.dev',
+    'https://django-nfc.onrender.com',
+]
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')

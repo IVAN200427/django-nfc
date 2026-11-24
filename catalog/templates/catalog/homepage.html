@@ -31,36 +31,12 @@
           Request Consultation
         </a>
       </div>
-      <ul class="hero-proof reveal delay-7" aria-label="Company credentials">
-        <li><i class="bi bi-patch-check" aria-hidden="true"></i> {{ company.certification_text }}</li>
-        <li><i class="bi bi-clock-history" aria-hidden="true"></i> {{ company.years_in_business_display }} Years</li>
-        <li>
-          <i class="bi bi-gem" aria-hidden="true"></i>
-          {{ company.hero_image_label }} — {{ company.hero_image_label_detail }}
-        </li>
-      </ul>
     </div>
   </div>
 
-  <a class="hero-scroll" href="#stats" aria-label="Scroll to company summary">
+  <a class="hero-scroll" href="#categories" aria-label="Scroll to product categories">
     <i class="bi bi-arrow-down" aria-hidden="true"></i>
   </a>
-</section>
-
-<section class="stats-strip" id="stats" aria-labelledby="stats-title">
-  <h2 class="visually-hidden" id="stats-title">Company at a glance</h2>
-  <div class="container">
-    <div class="stats-grid">
-      {% for stat in company.stats %}
-      <article class="stat reveal delay-{{ forloop.counter }}">
-        <p class="stat-value">
-          <span data-count="{{ stat.value }}">{{ stat.value }}</span>{{ stat.suffix }}
-        </p>
-        <p class="stat-label">{{ stat.label }}</p>
-      </article>
-      {% endfor %}
-    </div>
-  </div>
 </section>
 
 <section class="section" id="categories" aria-labelledby="categories-title">

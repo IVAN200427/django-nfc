@@ -19,13 +19,6 @@
   --nfc-overlay-strong: rgba(20, 24, 29, 0.92);
   --nfc-overlay-soft: rgba(20, 24, 29, 0.48);
   --nfc-brass-wash: rgba(224, 189, 106, 0.16);
-  --nfc-night-950: #0f1113;
-  --nfc-night-900: #15181b;
-  --nfc-night-800: #1b1f23;
-  --nfc-night-700: #23282e;
-  --nfc-brass-divider: rgba(224, 189, 106, 0.22);
-  --nfc-brass-glow: rgba(224, 189, 106, 0.28);
-  --nfc-on-dark-divider: rgba(247, 245, 240, 0.16);
 
   --font-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
@@ -88,61 +81,6 @@ body {
   font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-}
-
-.theme-dark {
-  background-color: var(--nfc-night-950);
-  color: var(--nfc-on-dark);
-}
-
-.theme-dark h1,
-.theme-dark h2,
-.theme-dark h3,
-.theme-dark h4,
-.theme-dark h5,
-.theme-dark h6,
-.theme-dark .h1,
-.theme-dark .h2,
-.theme-dark .h3,
-.theme-dark .h4,
-.theme-dark .h5,
-.theme-dark .h6,
-.theme-dark .section-title {
-  color: var(--nfc-on-dark);
-}
-
-.theme-dark a {
-  color: var(--nfc-brass-light);
-}
-
-.theme-dark .text-muted {
-  color: var(--nfc-on-dark-muted) !important;
-}
-
-.theme-dark .card {
-  background-color: var(--nfc-night-800);
-  color: var(--nfc-on-dark);
-}
-
-.theme-dark .btn-nfc,
-.theme-dark .btn-nfc:hover,
-.theme-dark .btn-nfc:focus-visible {
-  color: var(--nfc-ink);
-}
-
-.theme-dark .btn-outline-on-dark,
-.theme-dark .btn-outline-on-dark:hover,
-.theme-dark .btn-outline-on-dark:focus-visible,
-.theme-dark .btn-whatsapp,
-.theme-dark .btn-whatsapp:hover,
-.theme-dark .btn-whatsapp:focus-visible {
-  color: var(--nfc-on-dark);
-}
-
-.theme-dark .btn-outline-nfc,
-.theme-dark .btn-outline-nfc:hover,
-.theme-dark .btn-outline-nfc:focus-visible {
-  color: var(--nfc-brass-light);
 }
 
 h1,
@@ -257,7 +195,7 @@ img {
   font-weight: 600;
   letter-spacing: 0.01em;
   text-decoration: none;
-  transition: transform var(--motion-fast) var(--ease);
+  transition: transform var(--motion-fast) var(--ease), box-shadow var(--motion-fast) var(--ease);
 }
 
 .btn-nfc::before,
@@ -347,7 +285,7 @@ img {
   border: 1px solid var(--nfc-line);
   border-radius: var(--radius-sm);
   color: var(--nfc-text);
-  transition: transform var(--motion-fast) var(--ease);
+  transition: border-color var(--motion-fast) var(--ease), box-shadow var(--motion-fast) var(--ease);
 }
 
 .form-control:focus,

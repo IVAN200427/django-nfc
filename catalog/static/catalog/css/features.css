@@ -1,53 +1,14 @@
-.theme-dark .product-card {
-  position: relative;
+.product-card {
   overflow: hidden;
-  border: 1px solid var(--nfc-brass-divider);
+  border: 0;
   border-radius: var(--radius-lg);
-  background-color: var(--nfc-night-800);
+  background-color: var(--nfc-surface);
   box-shadow: var(--shadow-sm);
   transition: transform var(--motion-base) var(--ease);
 }
 
-.theme-dark .product-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  height: 2px;
-  background: var(--nfc-brass);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--motion-base) var(--ease);
-}
-
-.theme-dark .product-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: radial-gradient(circle at 50% 0%, var(--nfc-brass-glow), transparent 62%);
-  opacity: 0;
-  transition: opacity var(--motion-base) var(--ease);
-  pointer-events: none;
-}
-
-.theme-dark .product-card > * {
-  position: relative;
-  z-index: 1;
-}
-
-.theme-dark .product-card:hover {
-  transform: translateY(-6px);
-}
-
-.theme-dark .product-card:hover::before {
-  transform: scaleX(1);
-}
-
-.theme-dark .product-card:hover::after {
-  opacity: 1;
+.product-card:hover {
+  transform: translateY(-4px);
 }
 
 .product-image,
@@ -61,11 +22,11 @@
 }
 
 .card:hover img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .product-category {
-  color: var(--nfc-brass-light);
+  color: var(--nfc-brass-deep);
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -73,23 +34,12 @@
 }
 
 .product-title {
-  color: var(--nfc-on-dark);
+  color: var(--nfc-ink);
   font-weight: 700;
 }
 
-.theme-dark .product-card .btn-outline-primary {
-  border-color: var(--nfc-brass);
-  color: var(--nfc-brass-light);
-}
-
-.theme-dark .product-card .btn-outline-primary:hover,
-.theme-dark .product-card .btn-outline-primary:focus-visible {
-  color: var(--nfc-ink);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .theme-dark .product-card:hover,
-  .theme-dark .product-card:hover::before,
+  .product-card:hover,
   .card:hover img {
     transform: none;
   }

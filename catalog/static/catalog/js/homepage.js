@@ -2,15 +2,6 @@ document.addEventListener('DOMContentLoaded', function () {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealTargets = document.querySelectorAll('.reveal');
   const counters = document.querySelectorAll('[data-count]');
-  const navbar = document.querySelector('.site-navbar');
-  const navSentinel = document.querySelector('.nav-sentinel');
-
-  if (navbar && navSentinel && 'IntersectionObserver' in window) {
-    const navObserver = new IntersectionObserver(function (entries) {
-      navbar.classList.toggle('is-transparent', entries[0].isIntersecting);
-    }, { threshold: 0 });
-    navObserver.observe(navSentinel);
-  }
 
   if (reduceMotion) {
     counters.forEach(function (element) {

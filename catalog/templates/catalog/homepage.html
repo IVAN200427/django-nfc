@@ -5,8 +5,6 @@
 
 {% block meta_description %}NFC Industrial manufactures premium brass fittings, gate valves, mixers, stopcocks, and sanitary products for industrial and commercial applications in Zimbabwe.{% endblock %}
 
-{% block body_class %}theme-dark{% endblock %}
-
 {% block content %}
 <section class="hero" aria-labelledby="hero-title">
   <picture class="hero-media">
@@ -14,17 +12,6 @@
     <img src="{% static 'catalog/images/hero-factory.jpg' %}" alt="" width="1504" height="704" fetchpriority="high">
   </picture>
   <div class="hero-overlay" aria-hidden="true"></div>
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-sparks" aria-hidden="true">
-    <span class="hero-spark spark-1"></span>
-    <span class="hero-spark spark-2"></span>
-    <span class="hero-spark spark-3"></span>
-    <span class="hero-spark spark-4"></span>
-    <span class="hero-spark spark-5"></span>
-    <span class="hero-spark spark-6"></span>
-    <span class="hero-spark spark-7"></span>
-    <span class="hero-spark spark-8"></span>
-  </div>
 
   <div class="container hero-container">
     <div class="hero-content">
@@ -70,7 +57,6 @@
           <span data-count="{{ stat.value }}">{{ stat.value }}</span>{{ stat.suffix }}
         </p>
         <p class="stat-label">{{ stat.label }}</p>
-        <span class="stat-rule" aria-hidden="true"></span>
       </article>
       {% endfor %}
     </div>
@@ -159,7 +145,7 @@
       <p class="section-subtitle">A clear path from raw brass to finished fitting.</p>
     </div>
 
-    <ol class="timeline reveal">
+    <ol class="timeline">
       <li class="timeline-item reveal">
         <span class="timeline-media">
           <img src="{% static 'catalog/images/molding.jpeg' %}" alt="" width="1600" height="1066" loading="lazy">
@@ -220,10 +206,7 @@
       </span>
       {% endfor %}
     </div>
-    <div class="trusted-marquee" aria-label="{{ company.marquee_text }}">
-      <span>{{ company.marquee_text }}</span>
-      <span aria-hidden="true">{{ company.marquee_text }}</span>
-    </div>
+    <p class="trusted-marquee">{{ company.marquee_text }}</p>
   </div>
 </section>
 

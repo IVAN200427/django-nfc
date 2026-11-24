@@ -1,6 +1,7 @@
-.cta-section {
+.theme-dark .cta-section {
   padding-block: var(--space-8);
-  background: var(--nfc-surface);
+  border-top: 1px solid var(--nfc-brass-divider);
+  background: var(--nfc-night-900);
 }
 
 .cta-panel {
@@ -12,9 +13,10 @@
   gap: var(--space-7);
   overflow: hidden;
   padding: var(--space-8);
+  border: 1px solid var(--nfc-brass-divider);
   border-left: 4px solid var(--nfc-brass);
   border-radius: var(--radius-lg);
-  background: var(--nfc-graphite);
+  background: var(--nfc-night-800);
   box-shadow: var(--shadow-md);
 }
 
@@ -62,7 +64,7 @@
 }
 
 @media (max-width: 767px) {
-  .cta-section {
+  .theme-dark .cta-section {
     padding-block: var(--space-7);
   }
 

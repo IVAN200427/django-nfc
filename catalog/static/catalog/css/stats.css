@@ -1,6 +1,8 @@
 .stats-strip {
   padding-block: var(--space-7);
-  background: var(--nfc-graphite);
+  border-top: 1px solid var(--nfc-brass-divider);
+  border-bottom: 1px solid var(--nfc-brass-divider);
+  background: var(--nfc-night-700);
   color: var(--nfc-on-dark);
 }
 
@@ -11,8 +13,9 @@
 }
 
 .stat {
-  padding: var(--space-3) var(--space-4);
-  border-left: 1px solid var(--nfc-brass-wash);
+  position: relative;
+  padding: var(--space-3) var(--space-4) var(--space-5);
+  border-left: 1px solid var(--nfc-brass-divider);
 }
 
 .stat:first-child {
@@ -30,17 +33,30 @@
   line-height: 1;
 }
 
-.stat-value.todo-value {
-  color: var(--nfc-on-dark-muted);
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .stat-label {
   margin: var(--space-2) 0 0;
   color: var(--nfc-on-dark-muted);
   font-size: 0.88rem;
+}
+
+.stat-rule {
+  position: absolute;
+  bottom: 0;
+  left: var(--space-4);
+  width: 3.5rem;
+  height: 2px;
+  background: var(--nfc-brass);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--motion-slow) var(--ease);
+}
+
+.stat:first-child .stat-rule {
+  left: 0;
+}
+
+.stat.is-visible .stat-rule {
+  transform: scaleX(1);
 }
 
 @media (max-width: 767px) {
@@ -50,17 +66,19 @@
 
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4) 0;
+    gap: var(--space-5) 0;
   }
 
   .stat,
   .stat:first-child {
-    padding: var(--space-2) var(--space-3);
-    border-left: 1px solid var(--nfc-brass-wash);
+    padding: var(--space-2) var(--space-3) var(--space-5);
+    border-left: 1px solid var(--nfc-brass-divider);
   }
 
-  .stat:nth-child(odd) {
+  .stat:nth-child(odd),
+  .stat:nth-child(odd) .stat-rule {
     border-left: 0;
     padding-left: 0;
+    left: 0;
   }
 }

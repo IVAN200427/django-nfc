@@ -44,7 +44,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
-<body>
+<body class="{% block body_class %}{% endblock %}">
+  <div class="nav-sentinel" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   {% include 'catalog/includes/navbar.html' %}

@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.core.mail import send_mail
+from django.conf import settings
 
 from .models import Category, Product
 from .forms import QuoteInquiryForm
@@ -17,17 +18,26 @@ from .models import Product
 def product_list(request):
     products = Product.objects.all()
 
+    paginator = Paginator(products, 12)
+
+    page_number = request.GET.get('page')
+
+    page_obj = paginator.get_page(page_number)
+
     return render(
         request,
         'catalog/product_list.html',
         {
-            'products': products
+            'products': page_obj.object_list,
+            'page_obj': page_obj,
+            'categories': Category.objects.all(),
         }
     )
 
 
 def robots_txt(request):
-    content = render_to_string("robots.txt")
+    sitemap_url = request.build_absolute_uri('sitemap.xml')
+    content = render_to_string("robots.txt", {"sitemap_url": sitemap_url})
     return HttpResponse(content, content_type="text/plain")
 def homepage(request):
 
@@ -49,7 +59,9 @@ def homepage(request):
     )
 def search_products(request):
 
-    query = request.GET.get('q')
+    query = request.GET.get('q', '')
+
+    finish = request.GET.get('finish', '')
 
     products = Product.objects.all()
 
@@ -64,9 +76,21 @@ def search_products(request):
 
         )
 
+    if finish:
+
+        products = products.filter(finish=finish)
+
+    paginator = Paginator(products, 12)
+
+    page_number = request.GET.get('page')
+
+    page_obj = paginator.get_page(page_number)
+
     context = {
         'query': query,
-        'products': products,
+        'finish': finish,
+        'page_obj': page_obj,
+        'products': page_obj.object_list,
         'categories': Category.objects.all(),
     }
 
@@ -88,7 +112,7 @@ def category_products(request, category_slug):
 
     # FILTER BY FINISH
 
-    finish = request.GET.get('finish')
+    finish = request.GET.get('finish', '')
 
     if finish:
         products = products.filter(
@@ -169,8 +193,8 @@ MESSAGE:
             send_mail(
                 subject,
                 message,
-                'noreply@nfcindustrial.com',
-                ['sales@nfcindustrial.com'],
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.SALES_EMAIL],
                 fail_silently=False,
             )
 
@@ -200,7 +224,7 @@ Norton, Zimbabwe
             send_mail(
                 customer_subject,
                 customer_message,
-                'noreply@nfcindustrial.com',
+                settings.DEFAULT_FROM_EMAIL,
                 [inquiry.email],
                 fail_silently=False,
             )
@@ -283,8 +307,8 @@ MESSAGE:
             send_mail(
                 subject,
                 message,
-                'noreply@nfcindustrial.com',
-                ['vumimoyo@gmail.com'],
+                settings.DEFAULT_FROM_EMAIL,
+                [settings.CONTACT_EMAIL],
                 fail_silently=False,
             )
 
@@ -307,5 +331,33 @@ MESSAGE:
     return render(
         request,
         'catalog/contact.html',
+        context
+    )
+
+
+def privacy_policy(request):
+
+    context = {
+        'categories': Category.objects.all(),
+        'page_title': 'Privacy Policy - NFC Industrial',
+    }
+
+    return render(
+        request,
+        'catalog/privacy_policy.html',
+        context
+    )
+
+
+def terms_conditions(request):
+
+    context = {
+        'categories': Category.objects.all(),
+        'page_title': 'Terms & Conditions - NFC Industrial',
+    }
+
+    return render(
+        request,
+        'catalog/terms_conditions.html',
         context
     )

@@ -25,7 +25,7 @@
               loading="lazy" />
           {% else %}
             <img
-              src="{% static 'images/no-image.png' %}"
+              src="{% static 'catalog/images/no-image.png' %}"
               class="img-fluid product-detail-image"
               alt="No image available"
               loading="lazy" />
@@ -64,32 +64,45 @@
         <div class="quote-card mt-4">
           <h4 class="quote-title">Request Bulk Quote</h4>
 
-          <form method="POST">
+          <form method="POST" novalidate>
             {% csrf_token %}
+
+            {{ form.website }}
+
+            {% if form.errors %}
+            <div class="alert alert-danger">
+              Please correct the errors below and try again.
+            </div>
+            {% endif %}
 
             <div class="mb-3">
               <label class="form-label">Your Name</label>
               {{ form.customer_name }}
+              {% for error in form.customer_name.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
             </div>
 
             <div class="mb-3">
               <label class="form-label">Company Name</label>
               {{ form.company_name }}
+              {% for error in form.company_name.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
             </div>
 
             <div class="mb-3">
               <label class="form-label">Email Address</label>
               {{ form.email }}
+              {% for error in form.email.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
             </div>
 
             <div class="mb-3">
               <label class="form-label">Phone Number</label>
               {{ form.phone_number }}
+              {% for error in form.phone_number.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
             </div>
 
             <div class="mb-4">
               <label class="form-label">Tell us about your requirements</label>
               {{ form.message }}
+              {% for error in form.message.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
             </div>
 
             <div class="d-grid gap-3">
@@ -107,10 +120,6 @@
                Request Quote via WhatsApp
 
               </a>
-              
-              <link rel="stylesheet"
-                 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-              
             </div>
           </form>
         </div>

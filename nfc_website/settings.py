@@ -149,8 +149,37 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# Email backend configuration for processing contact forms locally
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# ==============================================================================
+# EMAIL
+# ==============================================================================
+# Real SMTP delivery is enabled by setting EMAIL_HOST (plus EMAIL_HOST_USER /
+# EMAIL_HOST_PASSWORD / EMAIL_PORT / EMAIL_USE_TLS) in the environment.
+# Without an SMTP host, emails fall back to the console backend so local
+# development and tests keep working with zero configuration.
+EMAIL_HOST = config('EMAIL_HOST', default='')
+
+EMAIL_BACKEND = config(
+    'EMAIL_BACKEND',
+    default=(
+        'django.core.mail.backends.smtp.EmailBackend'
+        if EMAIL_HOST
+        else 'django.core.mail.backends.console.EmailBackend'
+    ),
+)
+
+EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
+EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
+
+DEFAULT_FROM_EMAIL = config(
+    'DEFAULT_FROM_EMAIL',
+    default='noreply@nfcindustrial.com'
+)
+
+# Recipients for inquiry notifications (configurable via environment).
+CONTACT_EMAIL = config('CONTACT_EMAIL', default='vumimoyo@gmail.com')
+SALES_EMAIL = config('SALES_EMAIL', default='sales@nfcindustrial.com')
 
 
 # ==============================================================================

@@ -1,118 +1,80 @@
-{% extends 'catalog/base.html' %} {% block content %}
+{% extends 'catalog/base.html' %}
+
+{% block title %}
+Search Results | NFC Industrial
+{% endblock %}
+
+{% block meta_description %}
+Search results from NFC Industrial's catalog of brass fittings, valves, taps, mixers and industrial plumbing solutions.
+{% endblock %}
+
+{% block content %}
 <section class="container py-5">
   <h1 class="section-title">Search Results</h1>
 
   {% if query %}
-
   <p class="mb-4">
     Showing results for:
     <strong>"{{ query }}"</strong>
   </p>
-
   {% endif %}
+
   <div class="row mb-4">
     <div class="col-md-4">
-      <form method="GET">
-        <select name="finish" class="form-select" onchange="this.form.submit()">
+      <form method="GET" role="search" aria-label="Filter search results">
+        <input type="hidden" name="q" value="{{ query }}">
+        <select name="finish" class="form-select" onchange="this.form.submit()" aria-label="Filter by finish">
           <option value="">All Finishes</option>
-
-          <option
-            value="Polished Chrome"
-            {%
-            if
-            finish=""
-            ="Polished Chrome"
-            %}
-            selected
-            {%
-            endif
-            %}
-          >
-            Polished Chrome
-          </option>
-
-          <option
-            value="Natural Brass"
-            {%
-            if
-            finish=""
-            ="Natural Brass"
-            %}
-            selected
-            {%
-            endif
-            %}
-          >
-            Natural Brass
-          </option>
-
-          <option
-            value="Matte Black"
-            {%
-            if
-            finish=""
-            ="Matte Black"
-            %}
-            selected
-            {%
-            endif
-            %}
-          >
-            Matte Black
-          </option>
+          <option value="Polished Chrome" {% if finish == 'Polished Chrome' %}selected{% endif %}>Polished Chrome</option>
+          <option value="Natural Brass" {% if finish == 'Natural Brass' %}selected{% endif %}>Natural Brass</option>
+          <option value="Matte Black" {% if finish == 'Matte Black' %}selected{% endif %}>Matte Black</option>
         </select>
       </form>
     </div>
   </div>
+
+  {% if products %}
   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
-    <nav class="mt-5">
-      <ul class="pagination justify-content-center">
-        <!-- PREVIOUS -->
-
-        {% if page_obj.has_previous %}
-
-        <li class="page-item">
-          <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
-            Previous
-          </a>
-        </li>
-
-        {% endif %}
-
-        <!-- PAGE NUMBERS -->
-
-        {% for num in page_obj.paginator.page_range %}
-
-        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
-          <a class="page-link" href="?page={{ num }}"> {{ num }} </a>
-        </li>
-
-        {% endfor %}
-
-        <!-- NEXT -->
-
-        {% if page_obj.has_next %}
-
-        <li class="page-item">
-          <a class="page-link" href="?page={{ page_obj.next_page_number }}">
-            Next
-          </a>
-        </li>
-
-        {% endif %}
-      </ul>
-    </nav>
     {% for product in products %}
     <div class="col">
       {% include 'catalog/includes/product_card.html' with product=product %}
     </div>
-    {% empty %}
-    <div class="col-12 text-center my-5">
-      <div class="alert alert-warning">
-        No products found matching your search criteria.
-      </div>
-    </div>
     {% endfor %}
   </div>
+  {% else %}
+  <div class="alert alert-warning text-center">
+    No products found matching your search criteria.
+  </div>
+  {% endif %}
+
+  {% if page_obj.has_other_pages %}
+  <nav class="mt-5" aria-label="Search results pages">
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?q={{ query|urlencode }}&finish={{ finish|urlencode }}&page={{ page_obj.previous_page_number }}">
+          Previous
+        </a>
+      </li>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+      <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+        <a class="page-link" href="?q={{ query|urlencode }}&finish={{ finish|urlencode }}&page={{ num }}">
+          {{ num }}
+        </a>
+      </li>
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?q={{ query|urlencode }}&finish={{ finish|urlencode }}&page={{ page_obj.next_page_number }}">
+          Next
+        </a>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
 </section>
 {% endblock %}

@@ -3,7 +3,7 @@
 ========================================= */
 
 :root {
- 
+  
   --nfc-blue: #0d4f9b;
   --nfc-blue-dark: #083c76;
   --nfc-dark: #1f2937;
@@ -117,4 +117,21 @@
     background-color:#1EBE5B !important;
     border-color:#1EBE5B !important;
     color:#fff !important;
+}
+
+/* ===========================
+   Honeypot Anti-Spam Field
+   Hidden from human users, filled only by bots.
+=========================== */
+.hp-field{
+    position:absolute;
+    left:-9999px;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    opacity:0;
+    pointer-events:none;
+    border:0;
+    padding:0;
+    margin:0;
 }

@@ -8,6 +8,18 @@ from .models import QuoteInquiry
 
 class QuoteInquiryForm(forms.ModelForm):
 
+    # Honeypot anti-spam field - never visible to human users.
+    website = forms.CharField(
+        required=False,
+        label='',
+        widget=forms.TextInput(attrs={
+            'class': 'hp-field',
+            'tabindex': '-1',
+            'autocomplete': 'off',
+            'aria-hidden': 'true',
+        }),
+    )
+
     class Meta:
         model = QuoteInquiry
 
@@ -41,13 +53,34 @@ class QuoteInquiryForm(forms.ModelForm):
                 'placeholder': 'Phone Number'
             }),
 
-            'message': forms.Textarea(attrs={
+'message': forms.Textarea(attrs={
                 'class': 'form-control',
                 'rows': 6,
                 'placeholder': 'List the products you need, estimated quantities, and any technical specifications...'
             }),
-        }        
+        }
+
+    def clean_website(self):
+        if self.cleaned_data.get('website'):
+            raise forms.ValidationError(
+                'Honeypot field should be left empty.'
+            )
+        return self.cleaned_data.get('website')
+
+
 class ContactMessageForm(forms.ModelForm):
+
+    # Honeypot anti-spam field - never visible to human users.
+    website = forms.CharField(
+        required=False,
+        label='',
+        widget=forms.TextInput(attrs={
+            'class': 'hp-field',
+            'tabindex': '-1',
+            'autocomplete': 'off',
+            'aria-hidden': 'true',
+        }),
+    )
 
     class Meta:
 
@@ -91,3 +124,10 @@ class ContactMessageForm(forms.ModelForm):
                 }
             ),
         }
+
+    def clean_website(self):
+        if self.cleaned_data.get('website'):
+            raise forms.ValidationError(
+                'Honeypot field should be left empty.'
+            )
+        return self.cleaned_data.get('website')

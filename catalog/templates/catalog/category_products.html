@@ -15,32 +15,68 @@ Premium industrial brass fittings and plumbing solutions for commercial applicat
 <section class="container py-5">
   <h1 class="section-title">{{ category.name }}</h1>
 
+  {% if finish %}
+  <p class="mb-4 text-muted">
+    Filtered by finish: <strong>{{ finish }}</strong>
+  </p>
+  {% endif %}
+
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <form method="GET" aria-label="Filter category by finish">
+        <select name="finish" class="form-select" onchange="this.form.submit()" aria-label="Filter by finish">
+          <option value="">All Finishes</option>
+          <option value="Polished Chrome" {% if finish == 'Polished Chrome' %}selected{% endif %}>Polished Chrome</option>
+          <option value="Natural Brass" {% if finish == 'Natural Brass' %}selected{% endif %}>Natural Brass</option>
+          <option value="Matte Black" {% if finish == 'Matte Black' %}selected{% endif %}>Matte Black</option>
+        </select>
+      </form>
+    </div>
+  </div>
+
   <div class="row g-4">
     {% for product in page_obj %}
-    <div class="col-md-4">
-      <div class="card product-card">
-
-        <img
-          src="{% static product.image_path %}"
-          class="card-img-top"
-          alt="{{ product.title }}"
-       >
-
-        <div class="card-body">
-          <h5>{{ product.title }}</h5>
-
-          <a
-            href="{% url 'product_detail' product.slug %}"
-            class="btn btn-primary"
-          >
-            View Product
-          </a>
-
-        </div>
+    <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+      {% include 'catalog/includes/product_card.html' with product=product %}
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <div class="alert alert-warning text-center">
+        No products available in this category.
       </div>
     </div>
     {% endfor %}
   </div>
+
+  {% if page_obj.has_other_pages %}
+  <nav class="mt-5" aria-label="Category product pages">
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?finish={{ finish|urlencode }}&page={{ page_obj.previous_page_number }}">
+          Previous
+        </a>
+      </li>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+      <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+        <a class="page-link" href="?finish={{ finish|urlencode }}&page={{ num }}">
+          {{ num }}
+        </a>
+      </li>
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?finish={{ finish|urlencode }}&page={{ page_obj.next_page_number }}">
+          Next
+        </a>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
 </section>
 
 {% endblock %}

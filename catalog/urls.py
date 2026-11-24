@@ -21,6 +21,18 @@ urlpatterns = [
     ),
 
     path(
+        'privacy/',
+        views.privacy_policy,
+        name='privacy_policy'
+    ),
+
+    path(
+        'terms/',
+        views.terms_conditions,
+        name='terms_conditions'
+    ),
+
+    path(
         'search/',
         views.search_products,
         name='search_products'

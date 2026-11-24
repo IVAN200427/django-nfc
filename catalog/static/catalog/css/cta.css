@@ -1,1 +1,76 @@
-/* Homepage call-to-action section styles. */
+.cta-section {
+  padding-block: var(--space-8);
+  background: var(--nfc-surface);
+}
+
+.cta-panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-7);
+  overflow: hidden;
+  padding: var(--space-8);
+  border-left: 4px solid var(--nfc-brass);
+  border-radius: var(--radius-lg);
+  background: var(--nfc-graphite);
+  box-shadow: var(--shadow-md);
+}
+
+.cta-panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  z-index: -1;
+  background: var(--nfc-brass-wash);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.cta-copy {
+  max-width: 36rem;
+}
+
+.cta-copy h2 {
+  margin: 0;
+  color: var(--nfc-on-dark);
+  font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+}
+
+.cta-copy > p:last-child {
+  margin: var(--space-4) 0 0;
+  color: var(--nfc-on-dark-muted);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 991px) {
+  .cta-panel {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-7);
+  }
+}
+
+@media (max-width: 767px) {
+  .cta-section {
+    padding-block: var(--space-7);
+  }
+
+  .cta-panel {
+    padding: var(--space-6);
+  }
+
+  .cta-actions .btn {
+    width: 100%;
+  }
+}

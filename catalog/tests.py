@@ -61,6 +61,15 @@ class CatalogPageTests(TestCase):
         response = self.client.get(reverse("homepage"))
         self.assertEqual(response.status_code, 200)
 
+    def test_homepage_uses_phase_two_structure(self):
+        response = self.client.get(reverse("homepage"))
+        html = response.content.decode()
+        self.assertIn("hero-factory.webp", html)
+        self.assertIn("bi bi-whatsapp", html)
+        self.assertIn("TODO: certification", html)
+        self.assertNotIn("<style", html)
+        self.assertNotIn(" style=", html)
+
     def test_product_list_contains_navbar_categories(self):
         response = self.client.get(reverse("product_list"))
         self.assertEqual(response.status_code, 200)

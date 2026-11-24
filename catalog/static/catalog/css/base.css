@@ -15,6 +15,10 @@
   --nfc-line: #dedbd2;
   --nfc-whatsapp: #147d43;
   --nfc-whatsapp-hover: #0f6435;
+  --nfc-overlay: rgba(20, 24, 29, 0.78);
+  --nfc-overlay-strong: rgba(20, 24, 29, 0.92);
+  --nfc-overlay-soft: rgba(20, 24, 29, 0.48);
+  --nfc-brass-wash: rgba(224, 189, 106, 0.16);
 
   --font-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;

@@ -15,6 +15,15 @@ from django.http import HttpResponse
 from django.template.loader import render_to_string
 from .models import Product
 
+CATEGORY_HOME_IMAGES = {
+    'basin-taps': ('catalog/images/home.jpeg', 1600, 1066),
+    'shower-fittings': ('catalog/images/home1.jpeg', 1024, 683),
+    'stop-cocks': ('catalog/images/workers3.jpeg', 1600, 1066),
+    'waste-outlets': ('catalog/images/workers.jpg', 1600, 1066),
+    'kitchen-mixers': ('catalog/images/molding.jpeg', 1600, 1066),
+}
+
+
 def product_list(request):
     products = Product.objects.all()
 
@@ -46,6 +55,15 @@ def homepage(request):
     )[:6]
 
     categories = Category.objects.all()
+
+    for category in categories:
+        image_path, image_width, image_height = CATEGORY_HOME_IMAGES.get(
+            category.slug,
+            ('catalog/images/no-image.png', 800, 600),
+        )
+        category.home_image_path = image_path
+        category.home_image_width = image_width
+        category.home_image_height = image_height
 
     context = {
         'featured_products': featured_products,

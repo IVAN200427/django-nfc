@@ -8,7 +8,6 @@ from .models import QuoteInquiry
 
 class QuoteInquiryForm(forms.ModelForm):
 
-    # Honeypot anti-spam field - never visible to human users.
     website = forms.CharField(
         required=False,
         label='',
@@ -32,33 +31,71 @@ class QuoteInquiryForm(forms.ModelForm):
         ]
 
         widgets = {
-
             'customer_name': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Your Name'
+                'placeholder': 'Your Name',
+                'autocomplete': 'name',
+                'aria-describedby': 'id_customer_name_help id_customer_name_errors',
             }),
 
             'company_name': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Company Name'
+                'placeholder': 'Company Name',
+                'autocomplete': 'organization',
+                'aria-describedby': 'id_company_name_help id_company_name_errors',
             }),
 
             'email': forms.EmailInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Email Address'
+                'placeholder': 'Email Address',
+                'autocomplete': 'email',
+                'aria-describedby': 'id_email_help id_email_errors',
             }),
 
-            'phone_number': forms.TextInput(attrs={
+            'phone_number': forms.TelInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Phone Number'
+                'placeholder': 'Phone Number',
+                'autocomplete': 'tel',
+                'inputmode': 'tel',
+                'aria-describedby': 'id_phone_number_help id_phone_number_errors',
             }),
 
-'message': forms.Textarea(attrs={
+            'message': forms.Textarea(attrs={
                 'class': 'form-control',
                 'rows': 6,
-                'placeholder': 'List the products you need, estimated quantities, and any technical specifications...'
+                'placeholder': 'List the products you need, estimated quantities, and any technical specifications...',
+                'aria-describedby': 'id_message_help id_message_errors',
             }),
         }
+
+        error_messages = {
+            'customer_name': {
+                'required': 'Please enter your name.',
+            },
+            'company_name': {
+                'required': 'Please enter your company name.',
+            },
+            'email': {
+                'required': 'Please enter your email address.',
+                'invalid': 'Please enter a valid email address.',
+            },
+            'phone_number': {
+                'required': 'Please enter your phone number.',
+            },
+            'message': {
+                'required': 'Please tell us what you need for the quote.',
+            },
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for name, field in self.fields.items():
+            if name == 'website':
+                continue
+            field.widget.attrs.setdefault('required', 'required')
+            if self.is_bound and name in self.errors:
+                field.widget.attrs['aria-invalid'] = 'true'
 
     def clean_website(self):
         if self.cleaned_data.get('website'):

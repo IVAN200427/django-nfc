@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.core.mail import send_mail
 from django.conf import settings
+from django.urls import reverse
 from django.templatetags.static import static
 
 from .models import Category, Product
@@ -224,6 +225,8 @@ def product_detail(request, product_slug):
         slug=product_slug
     )
 
+    company = get_company_info()
+
     related_products = Product.objects.filter(
         category=product.category
     ).exclude(id=product.id).select_related('category')[:4]
@@ -243,8 +246,6 @@ def product_detail(request, product_slug):
             inquiry.product = product
 
             inquiry.save()
-
-            # SEND EMAIL TO NFC SALES TEAM
 
             subject = f'New Bulk Quote Inquiry - {product.title}'
 
@@ -278,8 +279,6 @@ MESSAGE:
                 fail_silently=False,
             )
 
-            # CUSTOMER CONFIRMATION EMAIL
-
             customer_subject = (
                 'We Received Your Quote Inquiry - NFC Industrial'
             )
@@ -296,9 +295,9 @@ We have received your inquiry regarding:
 Our sales team will review your request and contact you shortly.
 
 Regards,
-Non-Ferrous Casting (NFC)
-50 Galloway Road
-Norton, Zimbabwe
+{company['name']}
+{company['address_line_1']}
+{company['address_line_2']}
 """
 
             send_mail(
@@ -309,15 +308,12 @@ Norton, Zimbabwe
                 fail_silently=False,
             )
 
-            messages.success(
-                request,
-                'Your quote inquiry has been submitted successfully.'
+            success_url = (
+                reverse('product_detail', args=[product.slug])
+                + '?quote_submitted=1'
             )
 
-            return redirect(
-                'product_detail',
-                product_slug=product.slug
-            )
+            return redirect(success_url)
 
     else:
 
@@ -328,7 +324,8 @@ Norton, Zimbabwe
         'related_products': related_products,
         'form': form,
         'categories': Category.objects.all(),
-        'company': get_company_info(),
+        'company': company,
+        'quote_submitted': request.GET.get('quote_submitted') == '1',
         'product_image_url': product_image_url,
         'product_image_alt': product_image_alt,
         'product_image_is_fallback': product_image_is_fallback,

@@ -59,12 +59,20 @@
       </span>
       <a
         class="product-card__quote"
+        href="{% url 'product_detail' product.slug %}#quote-form"
+        aria-label="Request a quotation for {{ product.title }}"
+      >
+        Request quote
+      </a>
+      <a
+        class="product-card__whatsapp"
         href="{{ company.whatsapp_product_url }}{{ product.title|urlencode }}"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Request a quote for {{ product.title }} via WhatsApp"
       >
-        Request quote
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+        WhatsApp
       </a>
     </div>
   </div>

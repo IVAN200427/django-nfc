@@ -1,4 +1,5 @@
-{% load static %}
+{% load static company_tags %}
+{% company_info as company %}
 
 <footer class="site-footer">
   <div class="container">
@@ -8,8 +9,7 @@
           <img src="{% static 'catalog/images/logo.png' %}" alt="Non-Ferrous Casting (Pvt) Ltd" width="170" class="footer-logo">
         </div>
         <p class="footer-text mt-4">
-          Manufacturers of brass plumbing fittings, valves, taps and mixers,
-          based at 50 Galloway Road, Norton, Zimbabwe.
+          {{ company.footer_description }}
         </p>
       </div>
 
@@ -38,13 +38,16 @@
         <h2 class="footer-heading">Get in touch</h2>
         <ul class="footer-contact list-unstyled mb-0">
           <li>
-            <a href="https://maps.google.com/?q=50+Galloway+Road+Norton+Zimbabwe" target="_blank" rel="noopener noreferrer">
-              50 Galloway Road, Norton, Zimbabwe
+            <a href="{{ company.maps_url }}" target="_blank" rel="noopener noreferrer">
+              {{ company.address }}
             </a>
           </li>
-          <li><a href="mailto:vumimoyo@gmail.com">vumimoyo@gmail.com</a></li>
-          <li><a href="tel:+263714719387">+263 714 719 387</a></li>
-          <li><a href="tel:+263773390355">+263 773 390 355</a></li>
+          <li><a href="{{ company.email_href }}">{{ company.email }}</a></li>
+          <li><a href="{{ company.phone_href }}">{{ company.phone_display }}</a></li>
+          <li><a href="{{ company.phone_alt_href }}">{{ company.phone_alt_display }}</a></li>
+          {% if company.hours %}
+          <li><span>{{ company.hours }}</span></li>
+          {% endif %}
         </ul>
       </div>
     </div>

@@ -1,5 +1,6 @@
 {% extends 'catalog/base.html' %}
-{% load static %}
+{% load static company_tags %}
+{% company_info as company %}
 
 {% block title %}
 About NFC Industrial
@@ -24,9 +25,7 @@ About NFC Industrial
             </p>
 
             <p>
-                For years, NFC has supplied reliable brass products to
-                commercial, municipal, institutional, and infrastructure
-                projects throughout Zimbabwe and beyond.
+                {{ company.about_supply_copy }}
             </p>
 
             <p>
@@ -128,6 +127,38 @@ About NFC Industrial
         </div>
 
     </div>
+</section>
+
+<section class="container pb-5">
+    <div class="row g-4 text-center">
+        <div class="col-6 col-lg-3">
+            <h3 class="section-title">{{ company.years_in_business_display }}</h3>
+            <p class="text-muted mb-0">Years of Excellence</p>
+        </div>
+        <div class="col-6 col-lg-3">
+            <h3 class="section-title">{{ company.products_manufactured }}</h3>
+            <p class="text-muted mb-0">Products Manufactured</p>
+        </div>
+        <div class="col-6 col-lg-3">
+            <h3 class="section-title">{{ company.quality_guarantee }}%</h3>
+            <p class="text-muted mb-0">Quality Guarantee</p>
+        </div>
+        <div class="col-6 col-lg-3">
+            <h3 class="section-title">{{ company.clients_served }}</h3>
+            <p class="text-muted mb-0">Clients Served</p>
+        </div>
+    </div>
+    <div class="row g-2 text-center mt-2">
+        <div class="col-12">
+            <p class="mb-1"><strong>Visit us:</strong> {{ company.address }}</p>
+            <p class="mb-1"><a href="{{ company.email_href }}">{{ company.email }}</a></p>
+            <p class="mb-0">
+                <a href="{{ company.phone_href }}">{{ company.phone_display }}</a> /
+                <a href="{{ company.phone_alt_href }}">{{ company.phone_alt_display }}</a>
+            </p>
+        </div>
+    </div>
+    <p class="text-center text-muted mt-4 mb-0">{{ company.marquee_text }}</p>
 </section>
 
 {% endblock %}

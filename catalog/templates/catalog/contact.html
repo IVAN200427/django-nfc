@@ -1,4 +1,6 @@
 {% extends 'catalog/base.html' %}
+{% load company_tags %}
+{% company_info as company %}
 
 {% block title %}
 Contact NFC Industrial
@@ -25,21 +27,28 @@ Contact NFC Industrial
             <h5>Office Address</h5>
 
             <p>
-                50 Galloway Road<br>
-                Norton, Zimbabwe
+                {{ company.address_line_1 }}<br>
+                {{ company.address_line_2 }}
             </p>
 
             <h5>Email</h5>
 
             <p>
-                vumimoyo@gmail.com
+                <a href="{{ company.email_href }}">{{ company.email }}</a>
             </p>
 
             <h5>Phone</h5>
 
             <p>
-                +263 714719387 / +263 773 390 355
+                <a href="{{ company.phone_href }}">{{ company.phone_display }}</a> /
+                <a href="{{ company.phone_alt_href }}">{{ company.phone_alt_display }}</a>
             </p>
+
+            {% if company.hours %}
+            <h5>Hours</h5>
+
+            <p>{{ company.hours }}</p>
+            {% endif %}
 
         </div>
 
@@ -95,7 +104,7 @@ Contact NFC Industrial
                         </button>
 
                         <a
-                            href="https://wa.me/263714719387?text=Hello NFC, I would like to make an enquiry."
+                            href="{{ company.whatsapp_enquiry_url }}"
                             target="_blank"
                             class="btn btn-whatsapp mt-3">
 

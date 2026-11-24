@@ -10,7 +10,8 @@
 {% endblock %}
 
 {% block content %}
-{% load static %}
+{% load static company_tags %}
+{% company_info as company %}
 
 <section class="py-5">
   <div class="container">
@@ -112,7 +113,7 @@
 
              <a
              
-               href="https://wa.me/263714719387?text=Hello NFC I am interested in {{ product.title }}"
+               href="{{ company.whatsapp_product_url }}{{ product.title|urlencode }}"
                target="_blank"
                class="btn btn-whatsapp">
 

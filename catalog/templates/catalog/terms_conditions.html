@@ -1,4 +1,6 @@
 {% extends 'catalog/base.html' %}
+{% load company_tags %}
+{% company_info as company %}
 
 {% block title %}
 Terms &amp; Conditions | NFC Industrial
@@ -84,8 +86,8 @@ Read the terms and conditions governing the use of the NFC Industrial website an
     <h2 class="mt-4 mb-3">8. Contact Us</h2>
     <p>
       If you have any questions about these terms, contact us at
-      <a href="mailto:vumimoyo@gmail.com">vumimoyo@gmail.com</a> or write to us
-      at 50 Galloway Road, Norton, Zimbabwe.
+      <a href="{{ company.email_href }}">{{ company.email }}</a> or write to us
+      at {{ company.address }}.
     </p>
   </div>
 

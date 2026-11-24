@@ -1,9 +1,9 @@
 {% extends 'catalog/base.html' %}
 {% load static %}
 
-{% block title %}NFC Industrial | Brass Fittings, Valves & Taps{% endblock %}
+{% block title %}NFC Industrial | Premium Brass Fittings &amp; Industrial Valves{% endblock %}
 
-{% block meta_description %}Non-Ferrous Casting (Pvt) Ltd manufactures brass plumbing fittings, valves, taps and mixers in Norton, Zimbabwe.{% endblock %}
+{% block meta_description %}NFC Industrial manufactures premium brass fittings, gate valves, mixers, stopcocks, and sanitary products for industrial and commercial applications in Zimbabwe.{% endblock %}
 
 {% block content %}
 <section class="hero" aria-labelledby="hero-title">
@@ -15,26 +15,29 @@
 
   <div class="container hero-container">
     <div class="hero-content">
-      <p class="hero-eyebrow reveal delay-1">Non-Ferrous Casting (Pvt) Ltd</p>
+      <p class="hero-eyebrow reveal delay-1">{{ company.manufacturer_badge }}</p>
       <h1 class="hero-title" id="hero-title">
-        <span class="reveal delay-2">Engineered brass.</span>
-        <span class="reveal delay-3">Manufactured in</span>
-        <span class="accent reveal delay-4">Zimbabwe.</span>
+        {% for line in company.hero_title_lines %}
+        <span class="reveal delay-{{ forloop.counter|add:1 }}">{{ line }}</span>
+        {% endfor %}
       </h1>
-      <p class="hero-lede reveal delay-5">
-        From our works in Norton, we manufacture brass plumbing fittings, valves, taps and mixers for industrial, commercial and municipal use.
-      </p>
+      <p class="hero-motto reveal delay-5">{{ company.manufacturing_excellence }}</p>
+      <p class="hero-lede reveal delay-5">{{ company.hero_lede }}</p>
       <div class="hero-actions reveal delay-6">
         <a class="btn btn-nfc btn-lg" href="{% url 'product_list' %}">
-          View Products <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          Explore Products <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
         <a class="btn btn-outline-on-dark btn-lg" href="{% url 'contact_page' %}">
-          Request a Quote
+          Request Consultation
         </a>
       </div>
-      <ul class="hero-facts reveal delay-7" aria-label="At a glance">
-        <li><i class="bi bi-geo-alt" aria-hidden="true"></i> Norton, Zimbabwe</li>
-        <li><i class="bi bi-box-seam" aria-hidden="true"></i> Castings, valves, taps &amp; mixers</li>
+      <ul class="hero-proof reveal delay-7" aria-label="Company credentials">
+        <li><i class="bi bi-patch-check" aria-hidden="true"></i> {{ company.certification_text }}</li>
+        <li><i class="bi bi-clock-history" aria-hidden="true"></i> {{ company.years_in_business_display }} Years</li>
+        <li>
+          <i class="bi bi-gem" aria-hidden="true"></i>
+          {{ company.hero_image_label }} — {{ company.hero_image_label_detail }}
+        </li>
       </ul>
     </div>
   </div>
@@ -48,22 +51,14 @@
   <h2 class="visually-hidden" id="stats-title">Company at a glance</h2>
   <div class="container">
     <div class="stats-grid">
-      <article class="stat reveal delay-1">
-        <p class="stat-value todo-value">TODO</p>
-        <p class="stat-label">TODO: year established</p>
+      {% for stat in company.stats %}
+      <article class="stat reveal delay-{{ forloop.counter }}">
+        <p class="stat-value">
+          <span data-count="{{ stat.value }}">{{ stat.value }}</span>{{ stat.suffix }}
+        </p>
+        <p class="stat-label">{{ stat.label }}</p>
       </article>
-      <article class="stat reveal delay-2">
-        <p class="stat-value todo-value">TODO</p>
-        <p class="stat-label">TODO: annual output</p>
-      </article>
-      <article class="stat reveal delay-3">
-        <p class="stat-value todo-value">TODO</p>
-        <p class="stat-label">TODO: client count</p>
-      </article>
-      <article class="stat reveal delay-4">
-        <p class="stat-value todo-value">TODO</p>
-        <p class="stat-label">TODO: verified metric</p>
-      </article>
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -125,32 +120,19 @@
 <section class="section" id="capabilities" aria-labelledby="capabilities-title">
   <div class="container">
     <div class="section-head reveal">
-      <p class="section-eyebrow">Our capabilities</p>
-      <h2 id="capabilities-title" class="section-title">Brass manufacturing, start to finish</h2>
-      <p class="section-subtitle">Our work covers the core stages needed to produce brass plumbing and industrial components.</p>
+      <p class="section-eyebrow">Why choose NFC</p>
+      <h2 id="capabilities-title" class="section-title">{{ company.why_choose_title }}</h2>
+      <p class="section-subtitle">{{ company.why_choose_text }}</p>
     </div>
 
     <div class="capability-grid">
-      <article class="capability-card reveal delay-1">
-        <span class="capability-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span>
-        <h3>Casting</h3>
-        <p>Brass casting for taps, valves, fittings and custom components.</p>
+      {% for capability in company.capabilities %}
+      <article class="capability-card reveal delay-{{ forloop.counter }}">
+        <span class="capability-icon"><i class="bi {{ capability.icon }}" aria-hidden="true"></i></span>
+        <h3>{{ capability.title }}</h3>
+        <p>{{ capability.description }}</p>
       </article>
-      <article class="capability-card reveal delay-2">
-        <span class="capability-icon"><i class="bi bi-gear" aria-hidden="true"></i></span>
-        <h3>Machining</h3>
-        <p>Machining of threads, seats and connection faces.</p>
-      </article>
-      <article class="capability-card reveal delay-3">
-        <span class="capability-icon"><i class="bi bi-stars" aria-hidden="true"></i></span>
-        <h3>Finishing</h3>
-        <p>Surface finishing for brass components in available finishes.</p>
-      </article>
-      <article class="capability-card reveal delay-4">
-        <span class="capability-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span>
-        <h3>Inspection</h3>
-        <p>Dimensional and visual checks before components are dispatched.</p>
-      </article>
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -211,29 +193,20 @@
 <section class="section" id="trust" aria-labelledby="trust-title">
   <div class="container">
     <div class="section-head reveal">
-      <p class="section-eyebrow">Evidence</p>
-      <h2 id="trust-title" class="section-title">Verification and partner slots</h2>
-      <p class="section-subtitle">These slots are placeholders. Add logos, registrations and certifications only when verified details are supplied.</p>
+      <p class="section-eyebrow">{{ company.trusted_label }}</p>
+      <h2 id="trust-title" class="section-title">{{ company.trusted_label }}</h2>
+      <p class="section-subtitle">{{ company.marquee_text }}</p>
     </div>
 
-    <div class="trust-grid">
-      <div class="trust-slot reveal delay-1">
-        <i class="bi bi-patch-check" aria-hidden="true"></i>
-        <span>TODO: certification</span>
-      </div>
-      <div class="trust-slot reveal delay-2">
-        <i class="bi bi-award" aria-hidden="true"></i>
-        <span>TODO: award</span>
-      </div>
-      <div class="trust-slot reveal delay-3">
-        <i class="bi bi-people" aria-hidden="true"></i>
-        <span>TODO: client logo</span>
-      </div>
-      <div class="trust-slot reveal delay-4">
-        <i class="bi bi-globe2" aria-hidden="true"></i>
-        <span>TODO: market or registration</span>
-      </div>
+    <div class="trusted-logos" aria-label="Sectors served">
+      {% for item in company.trusted_segments %}
+      <span class="trusted-logo reveal delay-{{ forloop.counter }}">
+        <i class="bi {{ item.icon }}" aria-hidden="true"></i>
+        {{ item.label }}
+      </span>
+      {% endfor %}
     </div>
+    <p class="trusted-marquee">{{ company.marquee_text }}</p>
   </div>
 </section>
 
@@ -241,15 +214,18 @@
   <div class="container">
     <div class="cta-panel reveal">
       <div class="cta-copy">
-        <p class="cta-eyebrow">Get a quote</p>
-        <h2 id="cta-title">Tell us what you need.</h2>
-        <p>Share your specification or ask about available brass fittings, valves, taps and mixers.</p>
+        <p class="cta-eyebrow">{{ company.cta_tag }}</p>
+        <h2 id="cta-title">{{ company.cta_heading }}</h2>
+        <p>{{ company.cta_text }}</p>
       </div>
       <div class="cta-actions">
         <a class="btn btn-nfc btn-lg" href="{% url 'contact_page' %}">
-          Request a Quote <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          Contact Us Today <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
-        <a class="btn btn-whatsapp btn-lg" href="https://wa.me/263714719387?text=Hello%20NFC%20Industrial%2C%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">
+        <a class="btn btn-outline-on-dark btn-lg" href="{{ company.call_now_href }}">
+          <i class="bi bi-telephone" aria-hidden="true"></i> {{ company.call_now_display }}
+        </a>
+        <a class="btn btn-whatsapp btn-lg" href="{{ company.whatsapp_quote_url }}" target="_blank" rel="noopener">
           <i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp Us
         </a>
       </div>

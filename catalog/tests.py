@@ -1,3 +1,5 @@
+from datetime import date
+
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.contrib.staticfiles.storage import StaticFilesStorage
@@ -7,6 +9,7 @@ from django.conf import settings
 
 from .forms import QuoteInquiryForm, ContactMessageForm
 from .models import Category, Product, QuoteInquiry, ContactMessage
+from .company_info import get_company_info
 
 # Real (in-memory) email backend for asserting outbox contents.
 LOCMEM_OVERRIDE = override_settings(
@@ -62,13 +65,38 @@ class CatalogPageTests(TestCase):
         self.assertEqual(response.status_code, 200)
 
     def test_homepage_uses_phase_two_structure(self):
+        company = get_company_info()
         response = self.client.get(reverse("homepage"))
         html = response.content.decode()
         self.assertIn("hero-factory.webp", html)
         self.assertIn("bi bi-whatsapp", html)
-        self.assertIn("TODO: certification", html)
+        self.assertIn(company["certification_text"], html)
+        self.assertIn(company["manufacturing_excellence"], html)
+        self.assertIn(company["trusted_label"], html)
+        self.assertIn(company["delivery_reach_claim"], html)
+        self.assertIn(str(company["products_manufactured"]), html)
+        self.assertIn(str(company["clients_served"]), html)
+        self.assertNotIn("TODO", html)
         self.assertNotIn("<style", html)
         self.assertNotIn(" style=", html)
+
+    def test_company_details_are_centralised(self):
+        company = get_company_info()
+        about_html = self.client.get(reverse("about_page")).content.decode()
+        contact_html = self.client.get(reverse("contact_page")).content.decode()
+        homepage_html = self.client.get(reverse("homepage")).content.decode()
+
+        for html in (about_html, contact_html):
+            self.assertIn(company["email"], html)
+            self.assertIn(company["address"], html)
+
+        self.assertIn(company["whatsapp_quote_url"], homepage_html)
+        self.assertIn(company["phone_href"], contact_html)
+        self.assertIn(company["phone_alt_href"], contact_html)
+        self.assertEqual(
+            company["years_in_business"],
+            date.today().year - company["founding_year"],
+        )
 
     def test_product_list_contains_navbar_categories(self):
         response = self.client.get(reverse("product_list"))

@@ -10,6 +10,7 @@ from django.core.paginator import Paginator
 from .forms import (
     QuoteInquiryForm,
     ContactMessageForm)
+from .company_info import get_company_info
 
 from django.http import HttpResponse
 from django.template.loader import render_to_string
@@ -68,6 +69,7 @@ def homepage(request):
     context = {
         'featured_products': featured_products,
         'categories': categories,
+        'company': get_company_info(),
     }
 
     return render(
@@ -280,6 +282,7 @@ def about_page(request):
     context = {
         'categories': Category.objects.all(),
         'page_title': 'About Non-Ferrous Casting (NFC)',
+        'company': get_company_info(),
     }
 
     return render(
@@ -344,6 +347,7 @@ MESSAGE:
     context = {
         'form': form,
         'categories': Category.objects.all(),
+        'company': get_company_info(),
     }
 
     return render(

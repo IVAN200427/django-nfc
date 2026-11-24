@@ -1,24 +1,38 @@
 :root {
-  --nfc-ink: #14181d;
-  --nfc-graphite: #1d232a;
-  --nfc-graphite-soft: #2a323c;
-  --nfc-brass: #b8892f;
-  --nfc-brass-light: #e0bd6a;
-  --nfc-brass-deep: #8a6414;
-  --nfc-surface: #ffffff;
-  --nfc-surface-alt: #f5f3ee;
-  --nfc-surface-muted: #ece9e1;
-  --nfc-text: #1c2128;
-  --nfc-text-muted: #56606b;
-  --nfc-on-dark: #f7f5f0;
-  --nfc-on-dark-muted: #c5cbd2;
-  --nfc-line: #dedbd2;
-  --nfc-whatsapp: #147d43;
-  --nfc-whatsapp-hover: #0f6435;
-  --nfc-overlay: rgba(20, 24, 29, 0.78);
-  --nfc-overlay-strong: rgba(20, 24, 29, 0.92);
-  --nfc-overlay-soft: rgba(20, 24, 29, 0.48);
-  --nfc-brass-wash: rgba(224, 189, 106, 0.16);
+  --nfc-navy: #0a2540;
+  --nfc-navy-soft: #123a5e;
+  --nfc-blue: #1f5fbf;
+  --nfc-blue-hover: #174a96;
+  --nfc-sky: #3b8cf0;
+  --nfc-sky-strong: #2a6fc4;
+  --nfc-sky-light: #a8d6ff;
+  --nfc-white: #ffffff;
+  --nfc-ice: #f2f7fd;
+  --nfc-ice-deep: #e6effa;
+  --nfc-text: #1b2b3f;
+  --nfc-text-muted: #5b6b7f;
+  --nfc-text-on-navy: #ffffff;
+  --nfc-text-on-navy-muted: #d6e8fa;
+  --nfc-line: #cfe0f2;
+  --nfc-line-soft: #e6effa;
+  --nfc-on-navy-line: rgba(255, 255, 255, 0.24);
+  --nfc-accent: #c9a24b;
+  --nfc-accent-text: #8a6a16;
+  --nfc-accent-wash: rgba(201, 162, 75, 0.16);
+  --nfc-accent-line: rgba(201, 162, 75, 0.42);
+  --nfc-blue-wash: rgba(31, 95, 191, 0.1);
+  --nfc-sky-wash: rgba(59, 140, 240, 0.16);
+  --nfc-overlay: rgba(10, 37, 64, 0.86);
+  --nfc-overlay-strong: rgba(10, 37, 64, 0.94);
+  --nfc-overlay-soft: rgba(31, 95, 191, 0.62);
+  --nfc-success: #1e7a55;
+  --nfc-success-hover: #166041;
+  --nfc-error: #b3263b;
+  --nfc-error-hover: #8f1d2f;
+
+  --nfc-surface: var(--nfc-white);
+  --nfc-surface-alt: var(--nfc-ice);
+  --nfc-surface-muted: var(--nfc-ice-deep);
 
   --font-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
@@ -38,9 +52,9 @@
   --radius-lg: 1.25rem;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 2px rgba(20, 24, 29, 0.06), 0 4px 12px rgba(20, 24, 29, 0.04);
-  --shadow-md: 0 10px 30px rgba(20, 24, 29, 0.09);
-  --shadow-lg: 0 24px 60px rgba(20, 24, 29, 0.16);
+  --shadow-sm: 0 1px 2px rgba(10, 37, 64, 0.05), 0 6px 16px rgba(31, 95, 191, 0.06);
+  --shadow-md: 0 14px 34px rgba(10, 37, 64, 0.1);
+  --shadow-lg: 0 24px 60px rgba(10, 37, 64, 0.14);
 
   --motion-fast: 160ms;
   --motion-base: 260ms;
@@ -48,19 +62,6 @@
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
   --container-width: 1240px;
-
-  --nfc-primary: var(--nfc-ink);
-  --nfc-secondary: var(--nfc-graphite);
-  --nfc-blue: var(--nfc-ink);
-  --nfc-blue-dark: var(--nfc-graphite);
-  --nfc-dark: var(--nfc-ink);
-  --nfc-light: var(--nfc-surface-alt);
-  --nfc-gold: var(--nfc-brass);
-  --nfc-soft-blue: var(--nfc-surface-muted);
-  --font-primary: var(--font-body);
-  --shadow-soft: var(--shadow-sm);
-  --shadow-hover: var(--shadow-lg);
-  --transition: transform var(--motion-base) var(--ease), opacity var(--motion-base) var(--ease);
 }
 
 *,
@@ -75,7 +76,7 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--nfc-surface-alt);
+  background-color: var(--nfc-surface);
   color: var(--nfc-text);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -99,7 +100,7 @@ h6,
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
-  color: var(--nfc-ink);
+  color: var(--nfc-navy);
 }
 
 h1,
@@ -122,7 +123,7 @@ h3,
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--nfc-ink);
+  color: var(--nfc-navy);
 }
 
 .section-subtitle {
@@ -134,17 +135,17 @@ h3,
 }
 
 a {
-  color: var(--nfc-brass-deep);
+  color: var(--nfc-blue);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--nfc-ink);
+  color: var(--nfc-blue-hover);
 }
 
 :focus-visible {
-  outline: 3px solid var(--nfc-brass-deep);
+  outline: 3px solid var(--nfc-sky);
   outline-offset: 3px;
 }
 
@@ -156,14 +157,42 @@ img {
   max-width: var(--container-width);
 }
 
+.text-muted {
+  color: var(--nfc-text-muted) !important;
+}
+
+.text-success {
+  color: var(--nfc-success) !important;
+}
+
+.text-danger {
+  color: var(--nfc-error) !important;
+}
+
+.alert-success {
+  background-color: var(--nfc-ice);
+  border-color: var(--nfc-success);
+  color: var(--nfc-success-hover);
+}
+
+.alert-danger {
+  background-color: var(--nfc-ice);
+  border-color: var(--nfc-error);
+  color: var(--nfc-error-hover);
+}
+
+.section-surface {
+  background-color: var(--nfc-surface);
+}
+
 .skip-link {
   position: fixed;
   top: var(--space-3);
   left: var(--space-3);
   z-index: 2000;
   padding: var(--space-2) var(--space-4);
-  background: var(--nfc-ink);
-  color: var(--nfc-on-dark);
+  background: var(--nfc-navy);
+  color: var(--nfc-text-on-navy);
   border-radius: var(--radius-sm);
   font-weight: 600;
   text-decoration: none;
@@ -172,13 +201,13 @@ img {
 }
 
 .skip-link:focus {
-  color: var(--nfc-on-dark);
+  color: var(--nfc-text-on-navy);
   transform: translateY(0);
 }
 
 .btn-nfc,
 .btn-outline-nfc,
-.btn-outline-primary,
+.btn-outline-on-navy,
 .btn-whatsapp {
   position: relative;
   isolation: isolate;
@@ -200,7 +229,7 @@ img {
 
 .btn-nfc::before,
 .btn-outline-nfc::before,
-.btn-outline-primary::before {
+.btn-outline-on-navy::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -211,19 +240,21 @@ img {
 }
 
 .btn-nfc {
-  background-color: var(--nfc-ink);
-  border: 1px solid var(--nfc-ink);
-  color: var(--nfc-on-dark);
+  background-color: var(--nfc-blue);
+  border: 1px solid var(--nfc-blue);
+  color: var(--nfc-white);
   box-shadow: var(--shadow-sm);
 }
 
 .btn-nfc::before {
-  background-color: rgba(224, 189, 106, 0.22);
+  background: linear-gradient(90deg, var(--nfc-sky), var(--nfc-sky-light));
 }
 
 .btn-nfc:hover,
 .btn-nfc:focus-visible {
-  color: var(--nfc-on-dark);
+  background-color: var(--nfc-blue-hover);
+  border-color: var(--nfc-blue-hover);
+  color: var(--nfc-white);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -233,44 +264,56 @@ img {
   transform: scaleX(1);
 }
 
-.btn-outline-nfc,
-.btn-outline-primary {
-  background-color: transparent;
-  border: 1px solid var(--nfc-ink);
-  color: var(--nfc-ink);
+.btn-outline-nfc {
+  background-color: var(--nfc-white);
+  border: 1px solid var(--nfc-blue);
+  color: var(--nfc-blue);
 }
 
-.btn-outline-nfc::before,
-.btn-outline-primary::before {
-  background-color: var(--nfc-ink);
+.btn-outline-nfc::before {
+  background: linear-gradient(90deg, var(--nfc-blue), var(--nfc-sky));
 }
 
 .btn-outline-nfc:hover,
-.btn-outline-nfc:focus-visible,
-.btn-outline-primary:hover,
-.btn-outline-primary:focus-visible {
-  color: var(--nfc-surface);
+.btn-outline-nfc:focus-visible {
+  color: var(--nfc-white);
+  transform: translateY(-2px);
+}
+
+.btn-outline-on-navy {
+  background-color: transparent;
+  border: 1px solid var(--nfc-text-on-navy);
+  color: var(--nfc-text-on-navy);
+}
+
+.btn-outline-on-navy::before {
+  background-color: var(--nfc-white);
+}
+
+.btn-outline-on-navy:hover,
+.btn-outline-on-navy:focus-visible {
+  color: var(--nfc-navy);
   transform: translateY(-2px);
 }
 
 .btn-outline-nfc:hover::before,
 .btn-outline-nfc:focus-visible::before,
-.btn-outline-primary:hover::before,
-.btn-outline-primary:focus-visible::before {
+.btn-outline-on-navy:hover::before,
+.btn-outline-on-navy:focus-visible::before {
   transform: scaleX(1);
 }
 
 .btn-whatsapp {
-  background-color: var(--nfc-whatsapp);
-  border: 1px solid var(--nfc-whatsapp);
-  color: #ffffff;
+  background-color: var(--nfc-success);
+  border: 1px solid var(--nfc-success);
+  color: var(--nfc-white);
 }
 
 .btn-whatsapp:hover,
 .btn-whatsapp:focus-visible {
-  background-color: var(--nfc-whatsapp-hover);
-  border-color: var(--nfc-whatsapp-hover);
-  color: #ffffff;
+  background-color: var(--nfc-success-hover);
+  border-color: var(--nfc-success-hover);
+  color: var(--nfc-white);
   transform: translateY(-2px);
 }
 
@@ -290,8 +333,8 @@ img {
 
 .form-control:focus,
 .form-select:focus {
-  border-color: var(--nfc-ink);
-  box-shadow: 0 0 0 0.2rem rgba(184, 137, 47, 0.25);
+  border-color: var(--nfc-sky);
+  box-shadow: 0 0 0 0.2rem var(--nfc-sky-wash);
 }
 
 .hp-field {

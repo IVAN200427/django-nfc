@@ -1,5 +1,4 @@
 {% extends 'catalog/base.html' %}
-{% load static %}
 
 {% block title %}
 {{ category.name }} | NFC Industrial
@@ -12,71 +11,113 @@ Premium industrial brass fittings and plumbing solutions for commercial applicat
 
 {% block content %}
 
-<section class="container py-5">
-  <h1 class="section-title">{{ category.name }}</h1>
+<section class="catalog-hero">
+  <div class="container">
+    <div class="catalog-hero__inner">
+      <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'homepage' %}">Home</a></li>
+          <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Products</a></li>
+          <li class="breadcrumb-item active" aria-current="page">{{ category.name }}</li>
+        </ol>
+      </nav>
 
-  {% if finish %}
-  <p class="mb-4 text-muted">
-    Filtered by finish: <strong>{{ finish }}</strong>
-  </p>
-  {% endif %}
-
-  <div class="row mb-4">
-    <div class="col-md-4">
-      <form method="GET" aria-label="Filter category by finish">
-        <select name="finish" class="form-select" onchange="this.form.submit()" aria-label="Filter by finish">
-          <option value="">All Finishes</option>
-          <option value="Polished Chrome" {% if finish == 'Polished Chrome' %}selected{% endif %}>Polished Chrome</option>
-          <option value="Natural Brass" {% if finish == 'Natural Brass' %}selected{% endif %}>Natural Brass</option>
-          <option value="Matte Black" {% if finish == 'Matte Black' %}selected{% endif %}>Matte Black</option>
-        </select>
-      </form>
-    </div>
-  </div>
-
-  <div class="row g-4">
-    {% for product in page_obj %}
-    <div class="col-12 col-md-6 col-lg-4 col-xl-3">
-      {% include 'catalog/includes/product_card.html' with product=product %}
-    </div>
-    {% empty %}
-    <div class="col-12">
-      <div class="alert alert-warning text-center">
-        No products available in this category.
+      <div>
+        <h1 class="section-title">{{ category.name }}</h1>
+        <p class="catalog-hero__intro">
+          {{ category_total }} product{{ category_total|pluralize }} in this category. {{ company.why_choose_text }}
+        </p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="container catalog-main" aria-labelledby="category-results-title">
+  <h2 id="category-results-title" class="visually-hidden">{{ category.name }} products</h2>
+
+  <div class="category-chips" aria-label="Product categories">
+    <a class="category-chip" href="{% url 'product_list' %}">All products</a>
+    {% for item in categories %}
+      <a
+        class="category-chip {% if item.slug == category.slug %}is-active{% endif %}"
+        href="{% url 'category_products' item.slug %}"
+        {% if item.slug == category.slug %}aria-current="page"{% endif %}
+      >
+        {{ item.name }}
+      </a>
     {% endfor %}
   </div>
 
-  {% if page_obj.has_other_pages %}
-  <nav class="mt-5" aria-label="Category product pages">
-    <ul class="pagination justify-content-center">
-      {% if page_obj.has_previous %}
-      <li class="page-item">
-        <a class="page-link" href="?finish={{ finish|urlencode }}&page={{ page_obj.previous_page_number }}">
-          Previous
-        </a>
-      </li>
-      {% endif %}
+  <form
+    class="catalog-toolbar"
+    method="get"
+    action="{% url 'category_products' category.slug %}"
+    role="search"
+  >
+    <div class="catalog-toolbar__field">
+      <label class="form-label" for="categorySearch">Search in category</label>
+      <input
+        class="form-control"
+        type="search"
+        id="categorySearch"
+        name="q"
+        value="{{ query }}"
+        placeholder="Search this category"
+      >
+    </div>
 
-      {% for num in page_obj.paginator.page_range %}
-      <li class="page-item {% if page_obj.number == num %}active{% endif %}">
-        <a class="page-link" href="?finish={{ finish|urlencode }}&page={{ num }}">
-          {{ num }}
-        </a>
-      </li>
+    <div class="catalog-toolbar__field">
+      <label class="form-label" for="categoryFinish">Finish</label>
+      <select class="form-select" id="categoryFinish" name="finish">
+        <option value="">All finishes</option>
+        {% for item in finishes %}
+          <option value="{{ item }}" {% if finish == item %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="catalog-toolbar__field">
+      <label class="form-label" for="categorySort">Sort by</label>
+      <select class="form-select" id="categorySort" name="sort">
+        {% for option in sort_options %}
+          <option value="{{ option.value }}" {% if sort == option.value %}selected{% endif %}>{{ option.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="d-grid">
+      <button class="btn btn-nfc" type="submit">Apply filters</button>
+    </div>
+  </form>
+
+  <div class="catalog-meta">
+    <p class="mb-0">
+      Showing <strong>{{ result_count }}</strong> product{{ result_count|pluralize }}
+    </p>
+    {% if finish %}
+      <p class="mb-0">Filtered by finish: <strong>{{ finish }}</strong></p>
+    {% endif %}
+  </div>
+
+  {% if page_obj.object_list %}
+    <div class="catalog-grid">
+      {% for product in page_obj %}
+        {% include 'catalog/includes/product_card.html' with product=product %}
       {% endfor %}
-
-      {% if page_obj.has_next %}
-      <li class="page-item">
-        <a class="page-link" href="?finish={{ finish|urlencode }}&page={{ page_obj.next_page_number }}">
-          Next
-        </a>
-      </li>
-      {% endif %}
-    </ul>
-  </nav>
+    </div>
+  {% else %}
+    <div class="catalog-empty">
+      <span class="catalog-empty__icon"><i class="bi bi-funnel" aria-hidden="true"></i></span>
+      <h2>No products in this category matched</h2>
+      <p>Try clearing the finish filter or browse the complete NFC Industrial catalog.</p>
+      <div class="catalog-empty__actions">
+        <a class="btn btn-nfc" href="{% url 'category_products' category.slug %}">Clear filters</a>
+        <a class="btn btn-outline-nfc" href="{% url 'product_list' %}">View all products</a>
+      </div>
+    </div>
   {% endif %}
+
+  {% include 'catalog/includes/pagination.html' with aria_label='Category product pages' %}
 </section>
 
 {% endblock %}

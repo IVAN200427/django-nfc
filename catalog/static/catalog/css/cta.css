@@ -12,10 +12,11 @@
   gap: var(--space-7);
   overflow: hidden;
   padding: var(--space-8);
-  border-left: 4px solid var(--nfc-brass);
+  border-left: 4px solid var(--nfc-accent);
   border-radius: var(--radius-lg);
-  background: var(--nfc-graphite);
+  background: linear-gradient(120deg, var(--nfc-navy) 0%, var(--nfc-blue) 100%);
   box-shadow: var(--shadow-md);
+  color: var(--nfc-text-on-navy);
 }
 
 .cta-panel::after {
@@ -24,9 +25,9 @@
   top: 0;
   right: 0;
   bottom: 0;
-  width: 40%;
+  width: 42%;
   z-index: -1;
-  background: var(--nfc-brass-wash);
+  background: linear-gradient(120deg, var(--nfc-sky-wash), var(--nfc-sky));
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
   pointer-events: none;
 }
@@ -37,13 +38,17 @@
 
 .cta-copy h2 {
   margin: 0;
-  color: var(--nfc-on-dark);
+  color: var(--nfc-white);
   font-size: clamp(1.8rem, 3.5vw, 2.75rem);
 }
 
 .cta-copy > p:last-child {
   margin: var(--space-4) 0 0;
-  color: var(--nfc-on-dark-muted);
+  color: var(--nfc-text-on-navy-muted);
+}
+
+.cta-panel .text-muted {
+  color: var(--nfc-text-on-navy-muted) !important;
 }
 
 .cta-actions {

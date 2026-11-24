@@ -1,6 +1,6 @@
 .product-image-wrapper {
   padding: var(--space-5);
-  background-color: var(--nfc-surface);
+  background-color: var(--nfc-ice);
   border: 1px solid var(--nfc-line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
@@ -14,7 +14,7 @@
 }
 
 .product-detail-category {
-  color: var(--nfc-brass-deep);
+  color: var(--nfc-accent-text);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -25,7 +25,7 @@
   margin-top: var(--space-3);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
-  color: var(--nfc-ink);
+  color: var(--nfc-navy);
 }
 
 .product-detail-description {
@@ -37,7 +37,7 @@
 
 .specifications-card {
   padding: var(--space-5);
-  background-color: var(--nfc-surface);
+  background-color: var(--nfc-white);
   border: 1px solid var(--nfc-line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
@@ -45,6 +45,7 @@
 
 .specifications-card h4 {
   margin-bottom: var(--space-5);
+  color: var(--nfc-navy);
 }
 
 .spec-item {
@@ -52,7 +53,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-3) 0;
-  border-bottom: 1px solid var(--nfc-line);
+  border-bottom: 1px solid var(--nfc-line-soft);
 }
 
 .spec-item:last-child {
@@ -66,12 +67,12 @@
 
 .spec-value {
   font-weight: 700;
-  color: var(--nfc-ink);
+  color: var(--nfc-navy);
 }
 
 .quote-card {
   padding: var(--space-5);
-  background-color: var(--nfc-surface);
+  background-color: var(--nfc-white);
   border: 1px solid var(--nfc-line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
@@ -81,7 +82,7 @@
   margin-bottom: var(--space-5);
   font-size: 1.6rem;
   font-weight: 700;
-  color: var(--nfc-ink);
+  color: var(--nfc-navy);
 }
 
 .quote-card .form-label {

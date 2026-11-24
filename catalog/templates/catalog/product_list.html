@@ -10,70 +10,90 @@ Browse NFC Industrial's complete catalog of brass fittings, valves, taps, mixers
 
 {% block content %}
 
-<section class="container py-5">
+<section class="catalog-hero">
+  <div class="container">
+    <div class="catalog-hero__inner">
+      <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'homepage' %}">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Products</li>
+        </ol>
+      </nav>
 
-    <div class="text-center mb-5">
-        <h1 class="section-title">
-            Our Product Catalog
-        </h1>
+      <div>
+        <h1 class="section-title">Our Product Catalog</h1>
+        <p class="catalog-hero__intro">{{ company.why_choose_text }}</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <p class="section-subtitle mx-auto">
-            Explore NFC Industrial's complete range of precision-engineered
-            brass fittings, valves, taps, mixers and industrial plumbing
-            solutions.
-        </p>
+<section class="container catalog-main" aria-labelledby="catalog-results-title">
+  <h2 id="catalog-results-title" class="visually-hidden">Product results</h2>
+
+  <form class="catalog-toolbar" method="get" action="{% url 'product_list' %}" role="search">
+    <div class="catalog-toolbar__field">
+      <label class="form-label" for="catalogSearch">Search products</label>
+      <input
+        class="form-control"
+        type="search"
+        id="catalogSearch"
+        name="q"
+        value="{{ query }}"
+        placeholder="Search fittings, valves, finishes"
+      >
     </div>
 
-    <div class="row g-4">
-
-        {% for product in products %}
-
-            <div class="col-12 col-md-6 col-lg-4 col-xl-3">
-                {% include 'catalog/includes/product_card.html' with product=product %}
-            </div>
-
-        {% empty %}
-
-            <div class="col-12">
-                <div class="alert alert-warning text-center">
-                    No products available.
-                </div>
-            </div>
-
+    <div class="catalog-toolbar__field">
+      <label class="form-label" for="catalogFinish">Finish</label>
+      <select class="form-select" id="catalogFinish" name="finish">
+        <option value="">All finishes</option>
+        {% for item in finishes %}
+          <option value="{{ item }}" {% if finish == item %}selected{% endif %}>{{ item }}</option>
         {% endfor %}
-
+      </select>
     </div>
 
-    {% if page_obj.has_other_pages %}
-    <nav class="mt-5" aria-label="Product catalog pages">
-        <ul class="pagination justify-content-center">
-            {% if page_obj.has_previous %}
-            <li class="page-item">
-                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
-                    Previous
-                </a>
-            </li>
-            {% endif %}
+    <div class="catalog-toolbar__field">
+      <label class="form-label" for="catalogSort">Sort by</label>
+      <select class="form-select" id="catalogSort" name="sort">
+        {% for option in sort_options %}
+          <option value="{{ option.value }}" {% if sort == option.value %}selected{% endif %}>{{ option.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
 
-            {% for num in page_obj.paginator.page_range %}
-            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
-                <a class="page-link" href="?page={{ num }}">
-                    {{ num }}
-                </a>
-            </li>
-            {% endfor %}
+    <div class="d-grid">
+      <button class="btn btn-nfc" type="submit">Apply filters</button>
+    </div>
+  </form>
 
-            {% if page_obj.has_next %}
-            <li class="page-item">
-                <a class="page-link" href="?page={{ page_obj.next_page_number }}">
-                    Next
-                </a>
-            </li>
-            {% endif %}
-        </ul>
-    </nav>
-    {% endif %}
+  <div class="catalog-meta">
+    <p class="mb-0">
+      Showing <strong>{{ result_count }}</strong> product{{ result_count|pluralize }}
+    </p>
+    <p class="mb-0">Precision brass components engineered for industrial service.</p>
+  </div>
 
+  {% if page_obj.object_list %}
+    <div class="catalog-grid">
+      {% for product in page_obj %}
+        {% include 'catalog/includes/product_card.html' with product=product %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="catalog-empty">
+      <span class="catalog-empty__icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+      <h2>No products matched those filters</h2>
+      <p>Try a different search term or finish, or browse the full NFC Industrial catalog.</p>
+      <div class="catalog-empty__actions">
+        <a class="btn btn-nfc" href="{% url 'product_list' %}">View all products</a>
+        <a class="btn btn-outline-nfc" href="{% url 'homepage' %}">Back to home</a>
+      </div>
+    </div>
+  {% endif %}
+
+  {% include 'catalog/includes/pagination.html' with aria_label='Product catalog pages' %}
 </section>
 
 {% endblock %}

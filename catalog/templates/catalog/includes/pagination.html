@@ -1,0 +1,63 @@
+{% if page_obj.has_other_pages %}
+  <nav class="mt-5" aria-label="{{ aria_label|default:'Catalog pages' }}">
+    <ul class="pagination justify-content-center flex-wrap">
+      {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a
+            class="page-link"
+            href="{% if query_string %}?{{ query_string }}&amp;page={{ page_obj.previous_page_number }}{% else %}?page={{ page_obj.previous_page_number }}{% endif %}"
+            aria-label="Go to previous page"
+          >
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            <span>Previous</span>
+          </a>
+        </li>
+      {% else %}
+        <li class="page-item disabled">
+          <span class="page-link" aria-disabled="true">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            <span>Previous</span>
+          </span>
+        </li>
+      {% endif %}
+
+      {% for number in page_obj.paginator.page_range %}
+        {% if number == page_obj.number %}
+          <li class="page-item active" aria-current="page">
+            <span class="page-link">{{ number }}</span>
+          </li>
+        {% else %}
+          <li class="page-item">
+            <a
+              class="page-link"
+              href="{% if query_string %}?{{ query_string }}&amp;page={{ number }}{% else %}?page={{ number }}{% endif %}"
+              aria-label="Go to page {{ number }}"
+            >
+              {{ number }}
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+        <li class="page-item">
+          <a
+            class="page-link"
+            href="{% if query_string %}?{{ query_string }}&amp;page={{ page_obj.next_page_number }}{% else %}?page={{ page_obj.next_page_number }}{% endif %}"
+            aria-label="Go to next page"
+          >
+            <span>Next</span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+      {% else %}
+        <li class="page-item disabled">
+          <span class="page-link" aria-disabled="true">
+            <span>Next</span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </span>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

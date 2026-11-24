@@ -1,5 +1,5 @@
 .site-navbar {
-  background-color: var(--nfc-surface);
+  background-color: var(--nfc-white);
   border-bottom: 1px solid var(--nfc-line);
   min-height: 72px;
   padding: var(--space-3) 0;
@@ -17,13 +17,13 @@
 }
 
 .site-navbar .navbar-toggler:focus-visible {
-  outline-color: var(--nfc-brass-deep);
+  outline-color: var(--nfc-blue);
 }
 
 .site-navbar .navbar-collapse {
   margin-top: var(--space-3);
   padding: var(--space-4);
-  background-color: var(--nfc-surface);
+  background-color: var(--nfc-white);
   border: 1px solid var(--nfc-line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
@@ -38,7 +38,7 @@
   position: relative;
   display: block;
   padding: var(--space-3) var(--space-2);
-  color: var(--nfc-ink);
+  color: var(--nfc-text);
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -53,7 +53,7 @@
   right: var(--space-2);
   bottom: 0.35rem;
   height: 2px;
-  background-color: var(--nfc-brass);
+  background: linear-gradient(90deg, var(--nfc-blue), var(--nfc-sky));
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform var(--motion-base) var(--ease);
@@ -61,7 +61,7 @@
 
 .site-navbar .nav-link:hover,
 .site-navbar .nav-link.active {
-  color: var(--nfc-ink);
+  color: var(--nfc-blue);
 }
 
 .site-navbar .nav-link:hover::after,
@@ -71,7 +71,7 @@
 
 .site-navbar .dropdown-menu {
   border: 1px solid var(--nfc-line);
-  border-top: 2px solid var(--nfc-brass);
+  border-top: 2px solid var(--nfc-blue);
   border-radius: var(--radius-sm);
   padding: var(--space-2);
   box-shadow: var(--shadow-md);
@@ -87,8 +87,8 @@
 
 .site-navbar .dropdown-item:hover,
 .site-navbar .dropdown-item:focus-visible {
-  background-color: var(--nfc-surface-muted);
-  color: var(--nfc-ink);
+  background-color: var(--nfc-ice);
+  color: var(--nfc-blue);
 }
 
 .site-search {

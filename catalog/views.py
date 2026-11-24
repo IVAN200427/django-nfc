@@ -24,25 +24,85 @@ CATEGORY_HOME_IMAGES = {
     'kitchen-mixers': ('catalog/images/molding.jpeg', 1600, 1066),
 }
 
+CATALOG_SORT_FIELDS = {
+    'name': 'title',
+    'newest': '-created_at',
+    'oldest': 'created_at',
+}
+
+CATALOG_SORT_OPTIONS = [
+    {'value': 'name', 'label': 'Name A-Z'},
+    {'value': 'newest', 'label': 'Newest first'},
+    {'value': 'oldest', 'label': 'Oldest first'},
+]
+
+
+def get_catalog_query_string(request):
+    params = request.GET.copy()
+    params.pop('page', None)
+    for key in list(params.keys()):
+        if not params.get(key):
+            del params[key]
+    return params.urlencode()
+
+
+def get_available_finishes(queryset):
+    return list(
+        queryset.order_by('finish')
+        .values_list('finish', flat=True)
+        .distinct()
+    )
+
+
+def filter_catalog_query(queryset, query):
+    if not query:
+        return queryset
+    return queryset.filter(
+        Q(title__icontains=query)
+        | Q(inlet_size__icontains=query)
+        | Q(technical_description__icontains=query)
+        | Q(finish__icontains=query)
+    )
+
+
+def get_catalog_sort(request):
+    sort = request.GET.get('sort', 'name')
+    return sort if sort in CATALOG_SORT_FIELDS else 'name'
+
+
+def sort_catalog(queryset, sort):
+    return queryset.order_by(CATALOG_SORT_FIELDS.get(sort, 'title'))
+
 
 def product_list(request):
-    products = Product.objects.all()
+    query = request.GET.get('q', '')
+    finish = request.GET.get('finish', '')
+    sort = get_catalog_sort(request)
 
+    products = filter_catalog_query(Product.objects.all(), query)
+    finishes = get_available_finishes(products)
+
+    if finish:
+        products = products.filter(finish=finish)
+
+    products = sort_catalog(products, sort)
     paginator = Paginator(products, 12)
+    page_obj = paginator.get_page(request.GET.get('page'))
 
-    page_number = request.GET.get('page')
+    context = {
+        'page_obj': page_obj,
+        'result_count': paginator.count,
+        'query': query,
+        'finish': finish,
+        'sort': sort,
+        'finishes': finishes,
+        'sort_options': CATALOG_SORT_OPTIONS,
+        'query_string': get_catalog_query_string(request),
+        'categories': Category.objects.all(),
+        'company': get_company_info(),
+    }
 
-    page_obj = paginator.get_page(page_number)
-
-    return render(
-        request,
-        'catalog/product_list.html',
-        {
-            'products': page_obj.object_list,
-            'page_obj': page_obj,
-            'categories': Category.objects.all(),
-        }
-    )
+    return render(request, 'catalog/product_list.html', context)
 
 
 def robots_txt(request):
@@ -78,87 +138,68 @@ def homepage(request):
         context
     )
 def search_products(request):
-
     query = request.GET.get('q', '')
-
     finish = request.GET.get('finish', '')
+    sort = get_catalog_sort(request)
 
-    products = Product.objects.all()
-
-    if query:
-
-        products = products.filter(
-
-            Q(title__icontains=query) |
-            Q(inlet_size__icontains=query) |
-            Q(technical_description__icontains=query) |
-            Q(finish__icontains=query)
-
-        )
+    products = filter_catalog_query(Product.objects.all(), query)
+    finishes = get_available_finishes(products)
 
     if finish:
-
         products = products.filter(finish=finish)
 
+    products = sort_catalog(products, sort)
     paginator = Paginator(products, 12)
-
-    page_number = request.GET.get('page')
-
-    page_obj = paginator.get_page(page_number)
+    page_obj = paginator.get_page(request.GET.get('page'))
 
     context = {
         'query': query,
         'finish': finish,
+        'sort': sort,
+        'finishes': finishes,
+        'sort_options': CATALOG_SORT_OPTIONS,
         'page_obj': page_obj,
-        'products': page_obj.object_list,
+        'result_count': paginator.count,
+        'query_string': get_catalog_query_string(request),
         'categories': Category.objects.all(),
+        'company': get_company_info(),
     }
 
-    return render(
-        request,
-        'catalog/search_results.html',
-        context
-    )
+    return render(request, 'catalog/search_results.html', context)
 def category_products(request, category_slug):
-
-    category = get_object_or_404(
-        Category,
-        slug=category_slug
-    )
-
-    products = Product.objects.filter(
-        category=category
-    )
-
-    # FILTER BY FINISH
-
+    category = get_object_or_404(Category, slug=category_slug)
+    query = request.GET.get('q', '')
     finish = request.GET.get('finish', '')
+    sort = get_catalog_sort(request)
+    category_products_qs = Product.objects.filter(category=category)
+    category_total = category_products_qs.count()
+
+    products = filter_catalog_query(category_products_qs, query)
+    finishes = get_available_finishes(products)
 
     if finish:
-        products = products.filter(
-            finish=finish
-        )
+        products = products.filter(finish=finish)
 
-    # PAGINATION
-
+    products = sort_catalog(products, sort)
     paginator = Paginator(products, 12)
-
-    page_number = request.GET.get('page')
-
-    page_obj = paginator.get_page(page_number)
+    page_obj = paginator.get_page(request.GET.get('page'))
 
     context = {
         'category': category,
         'page_obj': page_obj,
+        'category_total': category_total,
+        'result_count': paginator.count,
+        'query': query,
         'finish': finish,
+        'sort': sort,
+        'finishes': finishes,
+        'sort_options': CATALOG_SORT_OPTIONS,
+        'query_string': get_catalog_query_string(request),
         'categories': Category.objects.all(),
+        'company': get_company_info(),
     }
 
-    return render(
-        request,
-        'catalog/category_products.html',
-        context
-    )
+    return render(request, 'catalog/category_products.html', context)
 
 
 def product_detail(request, product_slug):
@@ -268,6 +309,7 @@ Norton, Zimbabwe
         'related_products': related_products,
         'form': form,
         'categories': Category.objects.all(),
+        'company': get_company_info(),
     }
 
     return render(

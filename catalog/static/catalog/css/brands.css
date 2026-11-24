@@ -20,7 +20,7 @@
 }
 
 .trust-slot i {
-  color: var(--nfc-brass-deep);
+  color: var(--nfc-accent-text);
   font-size: 1.75rem;
 }
 

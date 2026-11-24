@@ -78,6 +78,8 @@ class CatalogPageTests(TestCase):
         self.assertNotIn("stats-strip", html)
         self.assertNotIn("data-count", html)
         self.assertNotIn("TODO", html)
+        self.assertIn("section-navy", html)
+        self.assertNotIn("theme-dark", html)
         self.assertNotIn("<style", html)
         self.assertNotIn(" style=", html)
 
@@ -98,6 +100,84 @@ class CatalogPageTests(TestCase):
             company["years_in_business"],
             date.today().year - company["founding_year"],
         )
+
+    def test_catalog_pages_use_blue_white_theme(self):
+        urls = [
+            reverse("product_list"),
+            reverse("category_products", args=[self.category.slug]),
+            reverse("search_products"),
+        ]
+        for url in urls:
+            html = self.client.get(url).content.decode()
+            self.assertNotIn("theme-dark", html)
+            self.assertIn("catalog-hero", html)
+            self.assertIn("catalog-toolbar", html)
+
+    def test_product_card_uses_shared_light_structure(self):
+        company = get_company_info()
+        html = self.client.get(reverse("product_list")).content.decode()
+        self.assertIn("product-card h-100", html)
+        self.assertIn("product-card__media", html)
+        self.assertIn("product-card__stretched-link", html)
+        self.assertIn("product-card__quote", html)
+        self.assertIn('loading="lazy"', html)
+        self.assertIn('width="800"', html)
+        self.assertIn("no-image.png", html)
+        self.assertIn(company["whatsapp_product_url"], html)
+        self.assertNotIn("<style", html)
+        self.assertNotIn(" style=", html)
+
+    def test_finish_options_only_come_from_existing_data(self):
+        Product.objects.filter(finish="Matte Black").delete()
+        html = self.client.get(reverse("product_list")).content.decode()
+        self.assertNotIn("Matte Black", html)
+        self.assertIn("Natural Brass", html)
+        self.assertIn("Polished Chrome", html)
+
+    def test_invalid_sort_falls_back_to_name(self):
+        response = self.client.get(reverse("product_list"), {"sort": "not-a-real-sort"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["sort"], "name")
+
+    def test_pagination_preserves_query_without_empty_params(self):
+        response = self.client.get(
+            reverse("product_list"),
+            {"q": "Paginated", "finish": "Matte Black", "sort": "name", "page": 2},
+        )
+        html = response.content.decode()
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("q=Paginated", html)
+        self.assertIn("sort=name", html)
+        self.assertIn('aria-current="page"', html)
+        self.assertIn('aria-disabled="true"', html)
+
+        empty_finish_html = self.client.get(
+            reverse("product_list"),
+            {"finish": "", "page": 1},
+        ).content.decode()
+        self.assertNotIn('href="?finish=', empty_finish_html)
+
+    def test_search_empty_state_offers_suggestions(self):
+        response = self.client.get(reverse("search_products"), {"q": "zzzz-no-such-product"})
+        html = response.content.decode()
+        self.assertContains(response, "No products found")
+        self.assertIn("All products", html)
+        self.assertIn(reverse("category_products", args=[self.category.slug]), html)
+
+    def test_category_page_has_chips_and_banner(self):
+        html = self.client.get(
+            reverse("category_products", args=[self.category.slug])
+        ).content.decode()
+        self.assertIn("category-chips", html)
+        self.assertIn("15 products in this category", html)
+        self.assertIn('aria-current="page"', html)
+
+    def test_product_detail_related_cards_use_company_quote_url(self):
+        company = get_company_info()
+        html = self.client.get(
+            reverse("product_detail", args=[self.product.slug])
+        ).content.decode()
+        self.assertIn(company["whatsapp_product_url"], html)
 
     def test_product_list_contains_navbar_categories(self):
         response = self.client.get(reverse("product_list"))

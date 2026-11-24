@@ -1,9 +1,68 @@
 .section {
   padding-block: var(--space-9);
+  background-color: var(--nfc-ice);
 }
 
 .section-alt {
-  background: var(--nfc-surface);
+  background-color: var(--nfc-white);
+}
+
+.section-navy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--nfc-navy) 0%, var(--nfc-navy-soft) 52%, var(--nfc-blue) 100%);
+  color: var(--nfc-text-on-navy);
+}
+
+.section-navy::before,
+.section-navy::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  height: 28px;
+  background-color: var(--nfc-ice);
+  pointer-events: none;
+}
+
+.section-navy::before {
+  top: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 42%, 0 100%);
+}
+
+.section-navy::after {
+  bottom: 0;
+  clip-path: polygon(0 100%, 100% 58%, 100% 100%, 0 100%);
+}
+
+.section-navy > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.section-navy h1,
+.section-navy h2,
+.section-navy h3,
+.section-navy h4,
+.section-navy h5,
+.section-navy h6,
+.section-navy .section-title {
+  color: var(--nfc-white);
+}
+
+.section-navy .section-eyebrow {
+  color: var(--nfc-accent);
+}
+
+.section-navy .section-subtitle,
+.section-navy .timeline-copy p {
+  color: var(--nfc-text-on-navy-muted);
+}
+
+.section-navy .text-muted {
+  color: var(--nfc-text-on-navy-muted) !important;
 }
 
 .section-head {
@@ -29,11 +88,15 @@
   font-size: 1.05rem;
 }
 
+.section-navy .section-head .section-subtitle {
+  color: var(--nfc-text-on-navy-muted);
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--nfc-brass-deep);
+  color: var(--nfc-blue);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -45,7 +108,7 @@
 
 .text-link:hover,
 .text-link:focus-visible {
-  color: var(--nfc-ink);
+  color: var(--nfc-blue-hover);
 }
 
 .text-link:hover i,
@@ -88,24 +151,25 @@
   overflow: hidden;
   border: 1px solid var(--nfc-line);
   border-radius: var(--radius-lg);
-  background: var(--nfc-surface);
+  background: var(--nfc-white);
   box-shadow: var(--shadow-sm);
   color: var(--nfc-text);
   text-decoration: none;
-  transition: transform var(--motion-base) var(--ease);
+  transition: transform var(--motion-base) var(--ease), box-shadow var(--motion-base) var(--ease);
 }
 
 .category-card:hover,
 .category-card:focus-visible {
   color: var(--nfc-text);
   transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
 .category-media {
   display: block;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  background: var(--nfc-surface-muted);
+  background: var(--nfc-ice);
 }
 
 .category-media img {
@@ -131,7 +195,7 @@
 
 .category-kicker {
   grid-column: 1 / -1;
-  color: var(--nfc-brass-deep);
+  color: var(--nfc-accent-text);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -139,7 +203,7 @@
 }
 
 .category-name {
-  color: var(--nfc-ink);
+  color: var(--nfc-navy);
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 700;
@@ -152,7 +216,7 @@
   place-items: center;
   border: 1px solid var(--nfc-line);
   border-radius: 50%;
-  color: var(--nfc-brass-deep);
+  color: var(--nfc-blue);
 }
 
 .product-grid {
@@ -179,7 +243,7 @@
   padding: var(--space-6);
   border: 1px solid var(--nfc-line);
   border-radius: var(--radius-lg);
-  background: var(--nfc-surface);
+  background: var(--nfc-white);
   box-shadow: var(--shadow-sm);
 }
 
@@ -190,13 +254,14 @@
   margin-bottom: var(--space-5);
   place-items: center;
   border-radius: var(--radius-md);
-  background: var(--nfc-brass-wash);
-  color: var(--nfc-brass-deep);
+  background: var(--nfc-blue-wash);
+  color: var(--nfc-blue);
   font-size: 1.5rem;
 }
 
 .capability-card h3 {
   margin: 0;
+  color: var(--nfc-navy);
   font-size: 1.25rem;
 }
 
@@ -234,8 +299,8 @@
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-lg);
-  background: var(--nfc-surface-muted);
-  box-shadow: var(--shadow-sm);
+  background: var(--nfc-ice);
+  box-shadow: var(--shadow-md);
 }
 
 .timeline-media img {
@@ -248,7 +313,7 @@
 .step-number {
   display: block;
   margin-bottom: var(--space-3);
-  color: var(--nfc-brass-deep);
+  color: var(--nfc-accent);
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 800;
@@ -263,7 +328,7 @@
 .timeline-copy p {
   max-width: 30rem;
   margin: var(--space-3) 0 0;
-  color: var(--nfc-text-muted);
+  color: var(--nfc-text-on-navy-muted);
 }
 
 @media (max-width: 991px) {

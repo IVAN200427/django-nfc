@@ -1,119 +1,48 @@
 {% load static %}
 
-<nav class="navbar navbar-expand-lg bg-white shadow-sm ">
-    <div class="container">
+<nav class="site-navbar navbar navbar-expand-lg" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'homepage' %}">
+      <img src="{% static 'catalog/images/logo.png' %}" alt="Non-Ferrous Casting (Pvt) Ltd" width="150" class="site-logo">
+    </a>
 
-        <!-- Logo -->
-        <a class="navbar-brand" href="{% url 'homepage' %}">
-          <img
-             src="{% static 'catalog/images/logo.png' %}"
-             alt="NFC Industrial"
-             height="50"
-             class="img-fluid">
-         </a>
-        <!-- Mobile Toggle -->
-        <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#mainNavbar"
-            aria-controls="mainNavbar"
-            aria-expanded="false"
-            aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-            <span class="navbar-toggler-icon"></span>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'homepage' %}active{% endif %}" href="{% url 'homepage' %}" {% if request.resolver_match.url_name == 'homepage' %}aria-current="page"{% endif %}>Home</a>
+        </li>
 
-        </button>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle {% if request.resolver_match.url_name == 'product_list' or request.resolver_match.url_name == 'category_products' or request.resolver_match.url_name == 'search_products' or request.resolver_match.url_name == 'product_detail' %}active{% endif %}" href="#" id="productsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Products</a>
+          <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+            <li><a class="dropdown-item" href="{% url 'product_list' %}">All Products</a></li>
+            <li><hr class="dropdown-divider"></li>
+            {% for category in categories %}
+            <li><a class="dropdown-item" href="{% url 'category_products' category.slug %}">{{ category.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </li>
 
-        <!-- Navbar -->
-        <div class="collapse navbar-collapse mt-3 mt-lg-0" id="mainNavbar">
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'about_page' %}active{% endif %}" href="{% url 'about_page' %}" {% if request.resolver_match.url_name == 'about_page' %}aria-current="page"{% endif %}>About</a>
+        </li>
 
-            <!-- Links -->
-            <ul class="navbar-nav mx-auto align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'contact_page' %}active{% endif %}" href="{% url 'contact_page' %}" {% if request.resolver_match.url_name == 'contact_page' %}aria-current="page"{% endif %}>Contact</a>
+        </li>
+      </ul>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'homepage' %}">
-                        Home
-                    </a>
-                </li>
+      <form class="site-search d-flex" method="GET" action="{% url 'search_products' %}" role="search">
+        <label class="visually-hidden" for="siteSearch">Search products</label>
+        <input class="form-control" id="siteSearch" type="search" name="q" placeholder="Search products" value="{{ request.GET.q|default:'' }}">
+        <button class="btn btn-nfc" type="submit">Search</button>
+      </form>
 
-                <li class="nav-item dropdown">
-
-                    <a
-                        class="nav-link dropdown-toggle"
-                        href="#"
-                        id="productsDropdown"
-                        role="button"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false">
-
-                        Products
-
-                    </a>
-
-                    <ul class="dropdown-menu shadow-sm border-0">
-
-                        <li>
-                            <a class="dropdown-item"
-                               href="{% url 'product_list' %}">
-                                All Products
-                            </a>
-                        </li>
-
-                        <li><hr class="dropdown-divider"></li>
-
-                        {% for category in categories %}
-
-                        <li>
-                            <a class="dropdown-item"
-                               href="{% url 'category_products' category.slug %}">
-                                {{ category.name }}
-                            </a>
-                        </li>
-
-                        {% endfor %}
-
-                    </ul>
-
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'about_page' %}">
-                        About
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'contact_page' %}">
-                        Contact
-                    </a>
-                </li>
-
-            </ul>
-
-            <!-- Search -->
-            <form
-                class="d-flex flex-column flex-lg-row gap-2 mt-4 mt-lg-0 ms-lg-4"
-                method="GET"
-                action="{% url 'search_products' %}">
-
-                <input
-                    class="form-control"
-                    type="search"
-                    name="q"
-                    placeholder="Search products...">
-
-                <button
-                    class="btn btn-nfc"
-                    type="submit">
-
-                    Search
-
-                </button>
-
-            </form>
-
-        </div>
-
+      <a class="btn btn-outline-nfc site-quote" href="{% url 'contact_page' %}">Request a Quote</a>
     </div>
+  </div>
 </nav>

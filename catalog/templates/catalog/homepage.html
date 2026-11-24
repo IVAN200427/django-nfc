@@ -304,19 +304,6 @@
      STYLES — Enhanced
 ========================================== -->
 <style>
-    /* ===== CSS Variables ===== */
-    :root {
-        --nfc-primary: #0a2463;
-        --nfc-secondary: #1e3a8a;
-        --nfc-accent: #f59e0b;
-        --nfc-gold: #d4a843;
-        --nfc-light: #f8f9fc;
-        --nfc-dark: #0b1a3a;
-        --shadow-soft: 0 10px 40px rgba(10, 36, 99, 0.10);
-        --shadow-hover: 0 20px 60px rgba(10, 36, 99, 0.18);
-        --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    }
-
     /* ===== REVEAL ANIMATIONS ===== */
     .reveal-left {
         opacity: 0;
@@ -570,27 +557,6 @@
     }
 
     /* Buttons */
-    .btn-nfc {
-        background: var(--nfc-primary);
-        color: #fff;
-        border: none;
-        padding: 14px 32px;
-        border-radius: 50px;
-        font-weight: 600;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        transition: var(--transition);
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 4px 20px rgba(10, 36, 99, 0.30);
-    }
-    .btn-nfc:hover {
-        background: var(--nfc-secondary);
-        transform: translateY(-3px);
-        box-shadow: 0 8px 30px rgba(10, 36, 99, 0.40);
-        color: #fff;
-    }
     .btn-nfc .btn-arrow {
         transition: transform 0.3s ease;
     }
@@ -617,21 +583,6 @@
         }
     }
 
-    .btn-outline-primary {
-        border: 2px solid var(--nfc-primary);
-        color: var(--nfc-primary);
-        padding: 14px 32px;
-        border-radius: 50px;
-        font-weight: 600;
-        transition: var(--transition);
-        background: transparent;
-    }
-    .btn-outline-primary:hover {
-        background: var(--nfc-primary);
-        color: #fff;
-        transform: translateY(-3px);
-        box-shadow: 0 8px 30px rgba(10, 36, 99, 0.20);
-    }
     .btn-glow {
         animation: glowPulse 3s ease-in-out infinite;
     }
@@ -1316,11 +1267,6 @@
         .hero-badge {
             font-size: 0.7rem;
             padding: 6px 14px;
-        }
-        .btn-nfc,
-        .btn-outline-primary {
-            padding: 12px 24px;
-            font-size: 0.9rem;
         }
         .hero-image-label {
             padding: 10px 14px;

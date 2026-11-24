@@ -1,93 +1,63 @@
-<footer class="bg-dark text-white mt-5 py-5">
-    <div class="container">
+{% load static %}
 
-        <div class="row g-4">
-
-            <!-- Company Information -->
-            <div class="col-md-4">
-                <h5 class="fw-bold mb-3">Non-Ferrous Casting</h5>
-
-                <p class="mb-0">
-                    Premium industrial brass and plumbing manufacturing solutions
-                    based in Norton, Zimbabwe. We are committed to delivering
-                    durable, precision-engineered products trusted by industries
-                    across the region.
-                </p>
-            </div>
-
-            <!-- Location -->
-            <div class="col-md-4">
-                <h5 class="fw-bold mb-3">Location</h5>
-
-                <a
-                    href="https://maps.google.com/?q=50+Galloway+Road+Norton+Zimbabwe"
-                    target="_blank"
-                    class="text-white text-decoration-none"
-                >
-                    50 Galloway Road<br>
-                    Norton, Zimbabwe
-                </a>
-            </div>
-
-            <!-- Contact -->
-            <div class="col-md-4">
-                <h5 class="fw-bold mb-3">Contact</h5>
-
-                <p class="mb-2">
-                    <a
-                        href="mailto:vumimoyo@gmail.com"
-                        class="text-white text-decoration-none"
-                    >
-                        vumimoyo@gmail.com
-                    </a>
-                </p>
-
-                <p class="mb-0">
-                    Monday - Friday<br>
-                    8:00 AM - 5:00 PM
-                </p>
-            </div>
-
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="footer-logo-wrap">
+          <img src="{% static 'catalog/images/logo.png' %}" alt="Non-Ferrous Casting (Pvt) Ltd" width="170" class="footer-logo">
         </div>
+        <p class="footer-text mt-4">
+          Manufacturers of brass plumbing fittings, valves, taps and mixers,
+          based at 50 Galloway Road, Norton, Zimbabwe.
+        </p>
+      </div>
 
-        <hr class="border-secondary my-4">
+      <div class="col-6 col-md-3 col-lg-2">
+        <h2 class="footer-heading">Explore</h2>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-links list-unstyled mb-0">
+            <li><a href="{% url 'homepage' %}">Home</a></li>
+            <li><a href="{% url 'product_list' %}">Products</a></li>
+            <li><a href="{% url 'about_page' %}">About</a></li>
+            <li><a href="{% url 'contact_page' %}">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
 
-        <div class="row align-items-center g-3">
+      <div class="col-6 col-md-3 col-lg-2">
+        <h2 class="footer-heading">Support</h2>
+        <ul class="footer-links list-unstyled mb-0">
+          <li><a href="{% url 'contact_page' %}">Request a Quote</a></li>
+          <li><a href="{% url 'privacy_policy' %}">Privacy Policy</a></li>
+          <li><a href="{% url 'terms_conditions' %}">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
 
-            <div class="col-md-4 text-center text-md-start">
-                <small>
-                    © {% now "Y" %} Non-Ferrous Casting (Pvt) Ltd.
-                    All Rights Reserved.
-                </small>
-            </div>
-
-            <div class="col-md-4 text-center">
-                <small>
-                    <a
-                        href="{% url 'privacy_policy' %}"
-                        class="text-white text-decoration-none"
-                    >
-                        Privacy Policy
-                    </a>
-
-                    <span class="text-secondary mx-2">|</span>
-
-                    <a
-                        href="{% url 'terms_conditions' %}"
-                        class="text-white text-decoration-none"
-                    >
-                        Terms &amp; Conditions
-                    </a>
-                </small>
-            </div>
-
-            <div class="col-md-4 text-center text-md-end">
-                <small>
-                    Designed &amp; Developed by NFC Industrial
-                </small>
-            </div>
-
-        </div>
-
+      <div class="col-12 col-md-12 col-lg-4">
+        <h2 class="footer-heading">Get in touch</h2>
+        <ul class="footer-contact list-unstyled mb-0">
+          <li>
+            <a href="https://maps.google.com/?q=50+Galloway+Road+Norton+Zimbabwe" target="_blank" rel="noopener noreferrer">
+              50 Galloway Road, Norton, Zimbabwe
+            </a>
+          </li>
+          <li><a href="mailto:vumimoyo@gmail.com">vumimoyo@gmail.com</a></li>
+          <li><a href="tel:+263714719387">+263 714 719 387</a></li>
+          <li><a href="tel:+263773390355">+263 773 390 355</a></li>
+        </ul>
+      </div>
     </div>
+
+    <div class="footer-bottom">
+      <div class="row align-items-center g-3">
+        <div class="col-12 col-md-6">
+          <small>&copy; {% now "Y" %} Non-Ferrous Casting (Pvt) Ltd. All rights reserved.</small>
+        </div>
+        <div class="col-12 col-md-6 text-md-end">
+          <small>Non-Ferrous Casting (Pvt) Ltd</small>
+        </div>
+      </div>
+    </div>
+  </div>
 </footer>

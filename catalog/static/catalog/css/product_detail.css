@@ -1,95 +1,103 @@
-/* ==========================
-   QUOTE CARD
-==========================*/
-
-.quote-card{
-
-    background:#fff;
-    padding:40px;
-    border-radius:18px;
-    box-shadow:0 15px 40px rgba(0,0,0,.08);
-    border:1px solid #edf1f5;
-
+.product-image-wrapper {
+  padding: var(--space-5);
+  background-color: var(--nfc-surface);
+  border: 1px solid var(--nfc-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
-.quote-title{
-
-    font-size:2rem;
-    font-weight:700;
-    color:#1f2937;
-    margin-bottom:30px;
-
+.product-detail-image {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+  object-fit: cover;
 }
 
-/* Labels */
-
-.quote-card label{
-
-    font-weight:600;
-    margin-bottom:8px;
-    color:#374151;
-
+.product-detail-category {
+  color: var(--nfc-brass-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-/* Inputs */
-
-.quote-card input,
-.quote-card textarea,
-.quote-card select{
-
-    width:100%;
-    border-radius:10px;
-    border:1px solid #d8dde5;
-    padding:14px 16px;
-    font-size:15px;
-    transition:.3s;
-
+.product-detail-title {
+  margin-top: var(--space-3);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--nfc-ink);
 }
 
-/* Focus */
-
-.quote-card input:focus,
-.quote-card textarea:focus,
-.quote-card select:focus{
-
-    border-color:#0d6efd;
-    box-shadow:0 0 0 .2rem rgba(13,110,253,.15);
-    outline:none;
-
+.product-detail-description {
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-6);
+  color: var(--nfc-text-muted);
+  line-height: 1.9;
 }
 
-/* Textarea */
-
-.quote-card textarea{
-
-    min-height:170px;
-    resize:vertical;
-
+.specifications-card {
+  padding: var(--space-5);
+  background-color: var(--nfc-surface);
+  border: 1px solid var(--nfc-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
 }
 
-/* Buttons */
-
-.quote-card .btn{
-
-    padding:15px;
-    border-radius:10px;
-    font-weight:600;
-
+.specifications-card h4 {
+  margin-bottom: var(--space-5);
 }
 
-/* WhatsApp */
-
-.btn-whatsapp{
-
-    background:#25D366;
-    color:white;
-    border:none;
-
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--nfc-line);
 }
 
-.btn-whatsapp:hover{
+.spec-item:last-child {
+  border-bottom: 0;
+}
 
-    background:#1ebc5b;
-    color:white;
+.spec-label {
+  font-weight: 600;
+  color: var(--nfc-text-muted);
+}
 
+.spec-value {
+  font-weight: 700;
+  color: var(--nfc-ink);
+}
+
+.quote-card {
+  padding: var(--space-5);
+  background-color: var(--nfc-surface);
+  border: 1px solid var(--nfc-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.quote-title {
+  margin-bottom: var(--space-5);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--nfc-ink);
+}
+
+.quote-card .form-label {
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+  color: var(--nfc-text);
+}
+
+.quote-card textarea {
+  min-height: 170px;
+  resize: vertical;
+}
+
+@media (min-width: 992px) {
+  .quote-card {
+    position: sticky;
+    top: 100px;
+  }
 }

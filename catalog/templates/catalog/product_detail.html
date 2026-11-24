@@ -1,155 +1,333 @@
 {% extends 'catalog/base.html' %}
+{% load static company_tags %}
 
 {% block title %}
-{{ product.title }} | NFC Industrial
+{{ product.title }} | {{ product.category.name }} | NFC Industrial
 {% endblock %}
 
 {% block meta_description %}
-{{ product.title }} manufactured by NFC Industrial.
-{{ product.technical_description|truncatewords:25 }}
+{{ product.title }} — {{ product.category.name }} with {{ product.inlet_size }} inlet and {{ product.finish }} finish. {{ product.technical_description|truncatewords:25 }}
 {% endblock %}
 
+{% block og_title %}{{ product.title }} | NFC Industrial{% endblock %}
+{% block og_description %}{{ product.technical_description|truncatewords:25 }}{% endblock %}
+{% block og_image %}{{ product_image_absolute }}{% endblock %}
+{% block og_url %}{{ canonical_url }}{% endblock %}
+{% block twitter_title %}{{ product.title }} | NFC Industrial{% endblock %}
+{% block twitter_description %}{{ product.technical_description|truncatewords:25 }}{% endblock %}
+{% block twitter_image %}{{ product_image_absolute }}{% endblock %}
+{% block canonical_url %}{{ canonical_url }}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ product.title|escapejs }}",
+  "description": "{{ product.technical_description|escapejs }}",
+  "image": "{{ product_image_absolute|escapejs }}",
+  "category": "{{ product.category.name|escapejs }}",
+  "brand": {
+    "@type": "Brand",
+    "name": "{{ company.brand|escapejs }}"
+  }
+}
+</script>
+{% endblock %}
+
+{% block body_class %}product-detail-page page-has-mobile-actions{% endblock %}
+
 {% block content %}
-{% load static company_tags %}
 {% company_info as company %}
 
-<section class="py-5">
+{% if quote_submitted %}
+<section class="container quote-success-wrap" aria-labelledby="quote-success-title">
+  <div class="quote-success" tabindex="-1" role="status" data-quote-success>
+    <h2 id="quote-success-title">Quote request received</h2>
+    <p>
+      Thank you. We have received your request for <strong>{{ product.title }}</strong>.
+      Our sales team will review it and contact you shortly.
+    </p>
+    <div class="quote-success__actions">
+      <a class="btn btn-outline-nfc" href="{% url 'product_list' %}">Continue browsing</a>
+      <a
+        class="btn btn-whatsapp"
+        href="{{ company.whatsapp_product_url }}{{ product.title|urlencode }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+        Chat about this product
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="product-detail-section">
   <div class="container">
-    <div class="row g-5">
+    <nav class="product-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'homepage' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Products</a></li>
+        <li class="breadcrumb-item">
+          <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">{{ product.title }}</li>
+      </ol>
+    </nav>
+
+    <div class="row g-5 align-items-start product-detail-grid">
       <div class="col-lg-6">
-        <div class="product-image-wrapper">
-          {% if product.image_path %}
-          <img
-             src="{% static product.image_path %}"
-              class="img-fluid product-detail-image"
-              alt="{{ product.title }}"
-              loading="lazy" />
-          {% else %}
+        <div class="product-image-panel">
+          <button
+            type="button"
+            class="product-image-button"
+            data-lightbox-open
+            aria-label="Enlarge image of {{ product.title }}"
+          >
             <img
-              src="{% static 'catalog/images/no-image.png' %}"
-              class="img-fluid product-detail-image"
-              alt="No image available"
-              loading="lazy" />
-          {% endif %}
+              src="{{ product_image_url }}"
+              class="product-detail-image"
+              alt="{{ product_image_alt }}"
+              width="1200"
+              height="900"
+            >
+            <span class="product-image-zoom-hint" aria-hidden="true">
+              <i class="bi bi-arrows-fullscreen"></i>
+              Enlarge
+            </span>
+          </button>
         </div>
       </div>
 
       <div class="col-lg-6">
-        <span class="product-detail-category">
-          {{ product.category.name }}
-        </span>
-
-        <h1 class="product-detail-title mt-3">{{ product.title }}</h1>
-
-        <p class="product-detail-description"> {{ product.technical_description }} </p>
-
-        <div class="specifications-card">
-          <h4 class="mb-4">Technical Specifications</h4>
-
-          <div class="spec-item">
-            <span class="spec-label"> Inlet Size </span>
-            <span class="spec-value"> {{ product.inlet_size }} </span>
-          </div>
-
-          <div class="spec-item">
-            <span class="spec-label"> Finish </span>
-            <span class="spec-value"> {{ product.finish }} </span>
-          </div>
-
-          <div class="spec-item">
-            <span class="spec-label"> Category </span>
-            <span class="spec-value"> {{ product.category.name }} </span>
-          </div>
-        </div>
-
-        <div class="quote-card mt-4">
-          <h4 class="quote-title">Request Bulk Quote</h4>
-
-          <form method="POST" novalidate>
-            {% csrf_token %}
-
-            {{ form.website }}
-
-            {% if form.errors %}
-            <div class="alert alert-danger">
-              Please correct the errors below and try again.
-            </div>
+        <div class="product-detail-info">
+          <div class="product-detail-eyebrow-row">
+            <span class="product-detail-category">{{ product.category.name }}</span>
+            {% if product.is_featured %}
+              <span class="product-detail-badge">Featured</span>
             {% endif %}
+          </div>
 
-            <div class="mb-3">
-              <label class="form-label">Your Name</label>
-              {{ form.customer_name }}
-              {% for error in form.customer_name.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
-            </div>
+          <h1 class="product-detail-title">{{ product.title }}</h1>
 
-            <div class="mb-3">
-              <label class="form-label">Company Name</label>
-              {{ form.company_name }}
-              {% for error in form.company_name.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
-            </div>
+          <div class="product-detail-description">
+            {{ product.technical_description|linebreaks }}
+          </div>
 
-            <div class="mb-3">
-              <label class="form-label">Email Address</label>
-              {{ form.email }}
-              {% for error in form.email.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
-            </div>
+          <section class="specifications-card" aria-labelledby="specifications-title">
+            <h2 id="specifications-title" class="specifications-title">Technical Specifications</h2>
+            <table class="table specification-table">
+              <caption class="visually-hidden">Technical specifications for {{ product.title }}</caption>
+              <tbody>
+                <tr>
+                  <th scope="row">Category</th>
+                  <td>{{ product.category.name }}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Inlet size</th>
+                  <td>{{ product.inlet_size }}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Finish</th>
+                  <td>{{ product.finish }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-            <div class="mb-3">
-              <label class="form-label">Phone Number</label>
-              {{ form.phone_number }}
-              {% for error in form.phone_number.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
-            </div>
+          <div class="product-detail-actions">
+            <a class="btn btn-nfc btn-lg" href="#quote-form">Request a Quote</a>
+            <a
+              class="btn btn-whatsapp btn-lg"
+              href="{{ company.whatsapp_product_url }}{{ product.title|urlencode }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Quote {{ product.title }} via WhatsApp"
+            >
+              <i class="bi bi-whatsapp" aria-hidden="true"></i>
+              Quote via WhatsApp
+            </a>
+          </div>
 
-            <div class="mb-4">
-              <label class="form-label">Tell us about your requirements</label>
-              {{ form.message }}
-              {% for error in form.message.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
-            </div>
-
-            <div class="d-grid gap-3">
-              <button type="submit" class="btn btn-nfc btn-lg">
-                Submit Quote Inquiry
-              </button>
-
-             <a
-             
-               href="{{ company.whatsapp_product_url }}{{ product.title|urlencode }}"
-               target="_blank"
-               class="btn btn-whatsapp">
-
-               <i class="fab fa-whatsapp me-2"></i>
-               Request Quote via WhatsApp
-
-              </a>
-            </div>
-          </form>
+          <section class="product-trust" aria-label="NFC commitments">
+            <h2 class="visually-hidden">Why request a quote from NFC</h2>
+            <ul>
+              <li><i class="bi bi-shield-check" aria-hidden="true"></i><span>{{ company.quality_guarantee_text }}</span></li>
+              <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>{{ company.address }}</span></li>
+              <li><i class="bi bi-globe" aria-hidden="true"></i><span>{{ company.delivery_reach_claim }}</span></li>
+            </ul>
+          </section>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="py-5 section-surface">
+<section class="quote-section">
+  <div class="container">
+    <div class="quote-card" id="quote-form" tabindex="-1">
+      <h2 class="quote-title">Request a quotation for {{ product.title }}</h2>
+      <p class="quote-intro">
+        Tell us what you need and our sales team will prepare a quotation for this product.
+      </p>
+      <p class="quote-context">
+        <span class="quote-context__label">Product</span>
+        <span class="quote-context__value">{{ product.title }}</span>
+      </p>
+
+      <form method="post" novalidate data-quote-form>
+        {% csrf_token %}
+
+        {{ form.website }}
+
+        {% if form.errors %}
+        <div
+          class="quote-error-summary"
+          tabindex="-1"
+          role="alert"
+          aria-labelledby="quote-error-summary-title"
+          data-quote-error-summary
+        >
+          <h3 id="quote-error-summary-title">There is a problem</h3>
+          <ul>
+            {% for field, errors in form.errors.items %}
+              {% for error in errors %}
+                {% if field == 'website' %}
+                  <li>We could not process this request.</li>
+                {% else %}
+                  <li><a href="#id_{{ field }}">{{ error }}</a></li>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        <div class="quote-field">
+          {{ form.customer_name.label_tag }}
+          <span class="quote-required" aria-hidden="true">*</span>
+          <span class="visually-hidden"> (required)</span>
+          {{ form.customer_name }}
+          <p id="id_customer_name_help" class="quote-field__help">As it appears on your company records.</p>
+          <div id="id_customer_name_errors" class="quote-field__errors">
+            {% for error in form.customer_name.errors %}<p class="quote-field__error">{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <div class="quote-field">
+          {{ form.company_name.label_tag }}
+          <span class="quote-required" aria-hidden="true">*</span>
+          <span class="visually-hidden"> (required)</span>
+          {{ form.company_name }}
+          <p id="id_company_name_help" class="quote-field__help">Your organisation or business name.</p>
+          <div id="id_company_name_errors" class="quote-field__errors">
+            {% for error in form.company_name.errors %}<p class="quote-field__error">{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <div class="quote-field">
+          {{ form.email.label_tag }}
+          <span class="quote-required" aria-hidden="true">*</span>
+          <span class="visually-hidden"> (required)</span>
+          {{ form.email }}
+          <p id="id_email_help" class="quote-field__help">We will send your confirmation here.</p>
+          <div id="id_email_errors" class="quote-field__errors">
+            {% for error in form.email.errors %}<p class="quote-field__error">{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <div class="quote-field">
+          {{ form.phone_number.label_tag }}
+          <span class="quote-required" aria-hidden="true">*</span>
+          <span class="visually-hidden"> (required)</span>
+          {{ form.phone_number }}
+          <p id="id_phone_number_help" class="quote-field__help">Include your country code if outside Zimbabwe.</p>
+          <div id="id_phone_number_errors" class="quote-field__errors">
+            {% for error in form.phone_number.errors %}<p class="quote-field__error">{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <div class="quote-field">
+          {{ form.message.label_tag }}
+          <span class="quote-required" aria-hidden="true">*</span>
+          <span class="visually-hidden"> (required)</span>
+          {{ form.message }}
+          <p id="id_message_help" class="quote-field__help">Include quantities and any technical requirements.</p>
+          <div id="id_message_errors" class="quote-field__errors">
+            {% for error in form.message.errors %}<p class="quote-field__error">{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-nfc btn-lg quote-submit" data-quote-submit>
+          Send quote request
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="product-mobile-actions" aria-label="Quick quote actions">
+  <a class="btn btn-nfc" href="#quote-form">Request Quote</a>
+  <a
+    class="btn btn-whatsapp"
+    href="{{ company.whatsapp_product_url }}{{ product.title|urlencode }}"
+    target="_blank"
+    rel="noopener noreferrer"
+  >WhatsApp</a>
+</div>
+
+<div class="product-lightbox" id="product-lightbox" hidden>
+  <div class="product-lightbox__backdrop" data-lightbox-close></div>
+  <div
+    class="product-lightbox__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="product-lightbox-title"
+  >
+    <h2 id="product-lightbox-title" class="visually-hidden">Enlarged image of {{ product.title }}</h2>
+    <button
+      type="button"
+      class="product-lightbox__close"
+      data-lightbox-close
+      aria-label="Close enlarged image"
+    >
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+    <img
+      class="product-lightbox__image"
+      src="{{ product_image_url }}"
+      alt="{{ product_image_alt }}"
+      width="1200"
+      height="900"
+    >
+  </div>
+</div>
+
+{% if related_products %}
+<section class="related-products" aria-labelledby="related-products-title">
   <div class="container">
     <div class="text-center mb-5">
-      <h2 class="section-title">Related Products</h2>
+      <h2 id="related-products-title" class="section-title">Related Products</h2>
       <p class="section-subtitle mx-auto">
-        Explore additional industrial fittings and engineering solutions from NFC.
+        Explore more products from {{ product.category.name }}.
       </p>
     </div>
 
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
-      {% for related in related_products %} 
+      {% for related in related_products %}
         <div class="col">
-          {% include 'catalog/includes/product_card.html' with product=related %} 
-        </div>
-      {% empty %}
-        <div class="col-12 text-center text-muted">
-          <p>No related industrial items found in this category loop layout.</p>
+          {% include 'catalog/includes/product_card.html' with product=related %}
         </div>
       {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'catalog/js/product_detail.js' %}"></script>
 {% endblock %}

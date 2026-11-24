@@ -1,5 +1,7 @@
 from datetime import date
+from urllib.parse import quote
 
+from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.contrib.staticfiles.storage import StaticFilesStorage
@@ -204,14 +206,77 @@ class CatalogPageTests(TestCase):
         self.assertContains(response, "Test Chrome Mixer Tap")
 
     def test_product_detail(self):
+        company = get_company_info()
         response = self.client.get(reverse("product_detail", args=[self.product.slug]))
+        html = response.content.decode()
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Home")
+        self.assertContains(response, "Products")
+        self.assertContains(response, self.category.name)
+        self.assertContains(response, f'<h1 class="product-detail-title">{self.product.title}</h1>')
         self.assertContains(response, "Technical Specifications")
-        self.assertContains(response, "Request Bulk Quote")
+        self.assertContains(response, f"Request a quotation for {self.product.title}")
+        self.assertContains(response, 'href="#quote-form"')
+        self.assertContains(response, company["quality_guarantee_text"])
+        self.assertContains(response, company["address"])
+        self.assertContains(response, company["delivery_reach_claim"])
+        self.assertContains(response, "data-lightbox-open")
+        self.assertContains(response, 'role="dialog"')
+        self.assertContains(response, 'aria-modal="true"')
+        self.assertNotContains(response, "Request Bulk Quote")
+
+    def test_product_detail_bad_slug_returns_404(self):
+        response = self.client.get(reverse("product_detail", args=["no-such-product"]))
+        self.assertEqual(response.status_code, 404)
 
     def test_product_detail_without_image(self):
-        response = self.client.get(reverse("product_detail", args=[self.product_no_image.slug]))
+        response = self.client.get(
+            reverse("product_detail", args=[self.product_no_image.slug])
+        )
+        html = response.content.decode()
         self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context["product_image_is_fallback"])
+        self.assertIn("no-image.png", response.context["product_image_url"])
+        self.assertIn(
+            f'alt="No image available for {self.product_no_image.title}"',
+            html,
+        )
+        self.assertIn('class="product-detail-image"', html)
+        self.assertIn('width="1200"', html)
+        self.assertIn('height="900"', html)
+
+    def test_product_detail_uses_uploaded_image_when_no_static_path(self):
+        product = Product.objects.create(
+            category=self.category,
+            title="Uploaded Media Product",
+            inlet_size="15mm",
+            finish="Natural Brass",
+            technical_description="Uses the uploaded media fallback.",
+            image="products/uploaded-test.jpeg",
+        )
+        response = self.client.get(reverse("product_detail", args=[product.slug]))
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.context["product_image_is_fallback"])
+        self.assertIn("/media/products/uploaded-test.jpeg", response.context["product_image_url"])
+
+    def test_related_products_exclude_current_and_limit_four(self):
+        response = self.client.get(reverse("product_detail", args=[self.product.slug]))
+        related = list(response.context["related_products"])
+        self.assertEqual(len(related), 4)
+        self.assertNotIn(self.product, related)
+        self.assertTrue(all(item.category_id == self.product.category_id for item in related))
+
+    def test_related_products_section_hidden_when_empty(self):
+        category = Category.objects.create(name="Single Product Category")
+        product = Product.objects.create(
+            category=category,
+            title="Only Product",
+            inlet_size="15mm",
+            finish="Natural Brass",
+            technical_description="No related products.",
+        )
+        response = self.client.get(reverse("product_detail", args=[product.slug]))
+        self.assertNotContains(response, "Related Products")
 
     def test_search_returns_results(self):
         response = self.client.get(reverse("search_products"), {"q": "Mixer"})
@@ -245,13 +310,27 @@ class CatalogPageTests(TestCase):
             },
         )
         self.assertEqual(response.status_code, 302)
+        self.assertIn("quote_submitted=1", response["Location"])
         self.assertEqual(QuoteInquiry.objects.filter(product=self.product).count(), 1)
+
+        success_page = self.client.get(response["Location"])
+        self.assertContains(success_page, "Quote request received")
+        self.assertContains(success_page, self.product.title)
+        self.assertContains(success_page, "Our sales team will review it")
+        self.assertContains(success_page, reverse("product_list"))
 
     def test_quote_inquiry_invalid_post(self):
         url = reverse("product_detail", args=[self.product.slug])
         response = self.client.post(url, {"customer_name": ""})
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Please correct the errors")
+        self.assertContains(response, "There is a problem")
+        self.assertContains(response, "Please enter your name.")
+        self.assertContains(response, 'data-quote-error-summary')
+        self.assertContains(response, 'aria-invalid="true"')
+        self.assertContains(
+            response,
+            'aria-describedby="id_customer_name_help id_customer_name_errors"',
+        )
 
     def test_contact_post(self):
         response = self.client.post(
@@ -295,8 +374,22 @@ class CatalogPageTests(TestCase):
         self.assertEqual(response.status_code, 404)
 
     def test_whatsapp_link_present_on_detail(self):
+        company = get_company_info()
         response = self.client.get(reverse("product_detail", args=[self.product.slug]))
-        self.assertContains(response, "wa.me/263714719387")
+        html = response.content.decode()
+        self.assertIn(company["whatsapp_number"], html)
+        self.assertIn(quote(self.product.title), html)
+        self.assertIn('rel="noopener noreferrer"', html)
+        self.assertIn("Quote via WhatsApp", html)
+
+    def test_card_request_quote_links_to_product_form(self):
+        html = self.client.get(
+            reverse("product_detail", args=[self.product.slug])
+        ).content.decode()
+        self.assertIn("product-card__quote", html)
+        self.assertIn('href="/product/paginated-product-0/#quote-form"', html)
+        self.assertIn("product-card__whatsapp", html)
+        self.assertIn('rel="noopener noreferrer"', html)
 
     def test_privacy_policy_page(self):
         response = self.client.get(reverse("privacy_policy"))
@@ -384,6 +477,50 @@ class CatalogPageTests(TestCase):
         for message in mail.outbox:
             self.assertEqual(message.from_email, settings.DEFAULT_FROM_EMAIL)
 
+    @LOCMEM_OVERRIDE
+    def test_quote_inquiry_visible_in_admin(self):
+        admin_user = get_user_model().objects.create_superuser(
+            username="quote-reviewer",
+            email="reviewer@example.com",
+            password="temporary-password",
+        )
+        self.client.force_login(admin_user)
+        self.client.post(
+            reverse("product_detail", args=[self.product.slug]),
+            {
+                "customer_name": "Admin Visible Customer",
+                "company_name": "Admin Visible Co",
+                "email": "visible@example.com",
+                "phone_number": "+263771234567",
+                "message": "Please show this in admin.",
+            },
+        )
+        response = self.client.get(reverse("admin:catalog_quoteinquiry_changelist"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Admin Visible Customer")
+        self.assertContains(response, "Admin Visible Co")
+        self.assertContains(response, self.product.title)
+
+    def test_product_detail_seo_metadata(self):
+        url = reverse("product_detail", args=[self.product.slug])
+        response = self.client.get(f"{url}?utm_source=newsletter")
+        html = response.content.decode()
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.context["canonical_url"],
+            f"http://testserver{url}",
+        )
+        self.assertIn(f'<link rel="canonical" href="http://testserver{url}">', html)
+        self.assertIn(f"{self.product.title} | {self.category.name}", html)
+        self.assertIn('property="og:image" content="http://testserver/static/catalog/images/no-image.png"', html)
+        self.assertIn('application/ld+json', html)
+        self.assertIn('"@type": "Product"', html)
+        self.assertIn('"category": "Kitchen Mixers"', html)
+        self.assertIn('"brand": {', html)
+        self.assertNotIn('"offers"', html)
+        self.assertNotIn('"aggregateRating"', html)
+
 
 class QuoteInquiryFormTests(TestCase):
     def test_form_fields(self):
@@ -399,6 +536,43 @@ class QuoteInquiryFormTests(TestCase):
         form = QuoteInquiryForm(data={"website": "spam"})
         self.assertFalse(form.is_valid())
         self.assertIn("website", form.errors)
+
+    def test_form_fields_are_accessible(self):
+        form = QuoteInquiryForm()
+
+        self.assertEqual(
+            form.fields["customer_name"].widget.attrs["autocomplete"],
+            "name",
+        )
+        self.assertEqual(
+            form.fields["company_name"].widget.attrs["autocomplete"],
+            "organization",
+        )
+        self.assertEqual(form.fields["email"].widget.input_type, "email")
+        self.assertEqual(
+            form.fields["email"].widget.attrs["autocomplete"],
+            "email",
+        )
+        self.assertEqual(form.fields["phone_number"].widget.input_type, "tel")
+        self.assertEqual(
+            form.fields["phone_number"].widget.attrs["autocomplete"],
+            "tel",
+        )
+        for name in (
+            "customer_name",
+            "company_name",
+            "email",
+            "phone_number",
+            "message",
+        ):
+            attrs = form.fields[name].widget.attrs
+            self.assertIn("aria-describedby", attrs)
+            self.assertEqual(attrs["required"], "required")
+
+    def test_form_error_messages_are_friendly(self):
+        form = QuoteInquiryForm(data={"email": "not-an-email"})
+        self.assertFalse(form.is_valid())
+        self.assertIn("Please enter a valid email address.", form.errors["email"])
 
 
 class ContactMessageFormTests(TestCase):

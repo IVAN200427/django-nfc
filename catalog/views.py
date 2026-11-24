@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from django.core.mail import send_mail
 from django.conf import settings
+from django.templatetags.static import static
 
 from .models import Category, Product
 from .forms import QuoteInquiryForm
@@ -35,6 +36,20 @@ CATALOG_SORT_OPTIONS = [
     {'value': 'newest', 'label': 'Newest first'},
     {'value': 'oldest', 'label': 'Oldest first'},
 ]
+
+
+def get_product_image_info(product):
+    if product.image_path:
+        return static(product.image_path), product.title, False
+
+    if product.image and product.image.name and product.image.name != 'default.jpg':
+        return product.image.url, product.title, False
+
+    return (
+        static('catalog/images/no-image.png'),
+        f'No image available for {product.title}',
+        True,
+    )
 
 
 def get_catalog_query_string(request):
@@ -211,7 +226,11 @@ def product_detail(request, product_slug):
 
     related_products = Product.objects.filter(
         category=product.category
-    ).exclude(id=product.id)[:4]
+    ).exclude(id=product.id).select_related('category')[:4]
+
+    product_image_url, product_image_alt, product_image_is_fallback = (
+        get_product_image_info(product)
+    )
 
     if request.method == 'POST':
 
@@ -310,6 +329,11 @@ Norton, Zimbabwe
         'form': form,
         'categories': Category.objects.all(),
         'company': get_company_info(),
+        'product_image_url': product_image_url,
+        'product_image_alt': product_image_alt,
+        'product_image_is_fallback': product_image_is_fallback,
+        'product_image_absolute': request.build_absolute_uri(product_image_url),
+        'canonical_url': request.build_absolute_uri(product.get_absolute_url()),
     }
 
     return render(

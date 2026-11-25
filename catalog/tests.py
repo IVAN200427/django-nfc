@@ -123,6 +123,8 @@ class CatalogPageTests(TestCase):
         self.assertIn("product-card__stretched-link", html)
         self.assertIn("product-card__quote", html)
         self.assertIn('loading="lazy"', html)
+        self.assertIn('loading="eager"', html)
+        self.assertIn('fetchpriority="high"', html)
         self.assertIn('width="800"', html)
         self.assertIn("no-image.png", html)
         self.assertIn(company["whatsapp_product_url"], html)

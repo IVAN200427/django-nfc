@@ -10,7 +10,8 @@
         alt="{{ product.title }}"
         width="800"
         height="600"
-        loading="lazy"
+        loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+        fetchpriority="{% if forloop.first %}high{% else %}auto{% endif %}"
       >
     {% elif product.image and product.image.name != 'default.jpg' %}
       <img
@@ -19,7 +20,8 @@
         alt="{{ product.title }}"
         width="800"
         height="600"
-        loading="lazy"
+        loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+        fetchpriority="{% if forloop.first %}high{% else %}auto{% endif %}"
       >
     {% else %}
       <img
@@ -28,7 +30,8 @@
         alt="No image available for {{ product.title }}"
         width="800"
         height="600"
-        loading="lazy"
+        loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+        fetchpriority="{% if forloop.first %}high{% else %}auto{% endif %}"
       >
     {% endif %}
 

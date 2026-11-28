@@ -1,2 +1,29 @@
-<h1>403 - Forbidden</h1>
-<p>You do not have permission to access this page.</p>
+{% extends 'catalog/base.html' %}
+{% load company_tags %}
+{% company_info as company %}
+
+{% block title %}Access denied | {{ company.brand }}{% endblock %}
+{% block meta_description %}You do not have permission to access this page on the {{ company.brand }} website.{% endblock %}
+{% block robots %}{% endblock %}
+
+{% block content %}
+
+<section class="container error-page">
+    <div>
+        <p class="error-page__code">403</p>
+        <h1>Access denied</h1>
+        <p class="section-subtitle">
+            You do not have permission to access this page.
+        </p>
+        <div class="info-actions">
+            <a class="btn btn-nfc" href="{% url 'homepage' %}">
+                Go to homepage
+            </a>
+            <a class="btn btn-outline-nfc" href="{% url 'product_list' %}">
+                Browse products
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

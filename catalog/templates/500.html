@@ -1,2 +1,29 @@
-<h1>500 - Server Error</h1>
-<p>Something went wrong.</p>
+{% load static company_tags %}
+{% company_info as company %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Something went wrong | {{ company.brand }}</title>
+  <link rel="icon" type="image/x-icon" href="{% static 'catalog/images/favicon.ico' %}">
+  <link rel="stylesheet" href="{% static 'catalog/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'catalog/css/info_pages.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="container error-page" tabindex="-1">
+    <div>
+      <p class="error-page__code">500</p>
+      <h1>Something went wrong</h1>
+      <p class="section-subtitle">
+        We could not complete your request. Please try again in a moment.
+      </p>
+      <div class="info-actions">
+        <a class="btn btn-nfc" href="/">Go to homepage</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

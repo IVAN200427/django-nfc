@@ -27,20 +27,12 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
-      const card = entry.target;
-      const index = Number(card.dataset.cardIndex || 0);
-
-      card.style.transitionDelay = (Math.min(index % 12, 11) * 45) + 'ms';
-      card.classList.add('is-visible');
-      window.setTimeout(function () {
-        card.style.transitionDelay = '';
-      }, 700);
-      currentObserver.unobserve(card);
+      entry.target.classList.add('is-visible');
+      currentObserver.unobserve(entry.target);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
 
-  cards.forEach(function (card, index) {
-    card.dataset.cardIndex = index;
+  cards.forEach(function (card) {
     observer.observe(card);
   });
 });

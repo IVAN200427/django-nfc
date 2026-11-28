@@ -8,6 +8,7 @@ HONEYPOT_ATTRS = {
     'tabindex': '-1',
     'autocomplete': 'off',
     'aria-hidden': 'true',
+    'aria-label': 'Leave this field empty',
 }
 
 

@@ -115,6 +115,14 @@ class CatalogPageTests(TestCase):
             self.assertIn("catalog-hero", html)
             self.assertIn("catalog-toolbar", html)
 
+    def test_shared_vendor_assets_are_served_locally(self):
+        html = self.client.get(reverse("homepage")).content.decode()
+        self.assertIn("/static/catalog/vendor/bootstrap/bootstrap.min.css", html)
+        self.assertIn("/static/catalog/vendor/bootstrap-icons/bootstrap-icons.min.css", html)
+        self.assertIn("/static/catalog/vendor/bootstrap/bootstrap.bundle.min.js", html)
+        self.assertNotIn("cdn.jsdelivr.net", html)
+        self.assertNotIn("cdnjs.cloudflare.com", html)
+
     def test_product_card_uses_shared_light_structure(self):
         company = get_company_info()
         html = self.client.get(reverse("product_list")).content.decode()

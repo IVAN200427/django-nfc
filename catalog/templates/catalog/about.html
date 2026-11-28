@@ -2,163 +2,193 @@
 {% load static company_tags %}
 {% company_info as company %}
 
-{% block title %}
-About NFC Industrial
-{% endblock %}
+{% block title %}About {{ company.name }}{% endblock %}
+
+{% block meta_description %}Learn how {{ company.name }} manufactures premium brass fittings, valves, taps and engineered components in Zimbabwe.{% endblock %}
+
+{% block og_title %}About {{ company.brand }}{% endblock %}
+{% block og_description %}{{ company.manufacturing_excellence }} — {{ company.manufacturer_badge }}.{% endblock %}
+{% block twitter_title %}About {{ company.brand }}{% endblock %}
+{% block twitter_description %}{{ company.manufacturing_excellence }} — {{ company.manufacturer_badge }}.{% endblock %}
 
 {% block content %}
 
-<!-- HERO SECTION -->
-<section class="container py-5">
-    <div class="row align-items-center g-5">
-
-        <div class="col-12 col-md-6">
-            <h1 class="section-title mb-4">
-                About Non-Ferrous Casting
-            </h1>
-
-            <p class="lead">
-                Non-Ferrous Casting (NFC) is a proudly Zimbabwean industrial
-                manufacturing company based in Norton, specializing in premium
-                brass plumbing fittings, industrial valves, taps, mixers, and
-                engineering castings.
-            </p>
-
+<section class="info-hero">
+    <div class="container info-hero__grid">
+        <div class="info-copy">
+            <p class="info-eyebrow">{{ company.manufacturer_badge }}</p>
+            <h1 class="info-hero__title">About {{ company.name }}</h1>
+            <p class="info-lede">{{ company.hero_lede }}</p>
+            <p>{{ company.about_supply_copy }}</p>
             <p>
-                {{ company.about_supply_copy }}
+                Through skilled craftsmanship, controlled manufacturing processes
+                and strict inspection standards, we produce brass components built
+                for dependable service in demanding commercial and industrial
+                environments.
             </p>
-
-            <p>
-                Through a combination of skilled craftsmanship, advanced
-                manufacturing techniques, and strict quality standards, we
-                continue to deliver durable engineering solutions designed for
-                demanding industrial environments.
-            </p>
+            <div class="info-actions">
+                <a class="btn btn-nfc" href="{% url 'product_list' %}">
+                    Explore our products
+                </a>
+                <a class="btn btn-outline-nfc" href="{% url 'contact_page' %}">
+                    Talk to our team
+                </a>
+            </div>
         </div>
 
-        <div class="col-12 col-md-6">
+        <div class="info-visual info-visual--landscape">
+            <img
+                src="{% static 'catalog/images/hero-factory.webp' %}"
+                alt="Manufacturing facility at {{ company.brand }}"
+                width="1600"
+                height="900"
+                fetchpriority="high"
+            >
+            <span class="info-visual__badge">
+                <i class="bi bi-patch-check" aria-hidden="true"></i>
+                {{ company.certification_text }}
+            </span>
+        </div>
+    </div>
+</section>
+
+<section class="container info-section">
+    <div class="info-split">
+        <figure class="info-visual info-visual--portrait">
             <img
                 src="{% static 'catalog/images/molding.jpeg' %}"
-                alt="NFC Manufacturing Team"
-                class="img-fluid rounded shadow"
+                alt="Brass components being moulded at {{ company.brand }}"
+                width="1600"
+                height="1066"
+                loading="lazy"
             >
-        </div>
+            <figcaption>Casting and moulding</figcaption>
+        </figure>
 
+        <div class="info-copy">
+            <p class="info-eyebrow">01 / Casting</p>
+            <h2>Founded on Precision Brass Casting</h2>
+            <p>
+                Every component begins with carefully controlled casting. Our
+                team prepares moulds, manages alloy flow and monitors each stage
+                so the finished casting has the strength and dimensional
+                accuracy required for industrial service.
+            </p>
+            <p>
+                This disciplined approach gives our fittings, valves and castings
+                a consistent foundation for machining, finishing and long-term
+                performance in the field.
+            </p>
+        </div>
     </div>
 </section>
 
-<!-- MACHINING SECTION -->
-<section class="container my-5">
-    <div class="row align-items-center g-5">
-
-        <div class="col-12 col-md-6">
-            <h2 class="mb-4">
-                Precision Machining & Engineering
-            </h2>
-
+<section class="info-section info-section--alt">
+    <div class="container info-split">
+        <div class="info-copy">
+            <p class="info-eyebrow">02 / Machining</p>
+            <h2>Precision Machining &amp; Engineering</h2>
             <p>
-                After casting, our components move through a rigorous machining
-                process where skilled operators utilize heavy-duty industrial
-                equipment, precision lathes, drilling systems, and specialized
-                tooling.
+                After casting, components move through machining operations where
+                skilled operators use industrial equipment, precision lathes,
+                drilling systems and purpose-built tooling.
             </p>
-
             <p>
-                Every fitting, valve, mixer, and plumbing component is machined
-                to exact engineering specifications, ensuring dimensional
-                accuracy, smooth operation, and long-term reliability in the
-                field.
-            </p>
-
-            <p>
-                Our machining department combines technical expertise with
-                modern manufacturing practices to transform raw castings into
-                precision-engineered products ready for installation in
-                commercial and industrial applications.
+                Each fitting, valve, mixer and plumbing component is machined to
+                exact specifications, supporting smooth operation, accurate
+                assembly and reliable performance after installation.
             </p>
         </div>
 
-        <div class="col-12 col-md-6">
+        <figure class="info-visual info-visual--portrait">
             <img
-                src="{% static 'catalog/images/workers3.jpeg' %}"
-                alt="Precision Machining Operations"
-                class="img-fluid rounded shadow"
+                src="{% static 'catalog/images/machining.jpeg' %}"
+                alt="Precision machining operation at {{ company.brand }}"
+                width="1600"
+                height="1066"
+                loading="lazy"
             >
-        </div>
-
+            <figcaption>Precision machining</figcaption>
+        </figure>
     </div>
 </section>
 
-<!-- QUALITY & FINISHING SECTION -->
-<section class="container my-5 pb-5">
-    <div class="row align-items-center g-5">
-
-        <div class="col-12 col-md-6">
+<section class="container info-section">
+    <div class="info-split">
+        <figure class="info-visual info-visual--portrait">
             <img
                 src="{% static 'catalog/images/finishing.jpeg' %}"
-                alt="Quality Inspection and Finishing"
-                class="img-fluid rounded shadow"
+                alt="Quality inspection and finishing at {{ company.brand }}"
+                width="1600"
+                height="1066"
+                loading="lazy"
             >
-        </div>
+            <figcaption>Inspection and finishing</figcaption>
+        </figure>
 
-        <div class="col-12 col-md-6">
-            <h2 class="mb-4">
-                Quality Control & Finishing
-            </h2>
-
+        <div class="info-copy">
+            <p class="info-eyebrow">03 / Quality &amp; Finishing</p>
+            <h2>Quality Control &amp; Finishing</h2>
             <p>
-                Quality assurance is embedded throughout every stage of our
-                manufacturing process. Each product undergoes detailed physical
-                inspection to verify dimensional accuracy, finish quality, and
-                functional performance.
+                Quality assurance is built into every stage of production.
+                Components are inspected for dimensional accuracy, finish
+                quality and functional performance before they leave our facility.
             </p>
-
             <p>
-                Our finishing specialists carefully grind, polish, and refine
-                components to meet NFC's exact standards while maintaining the
-                strength and integrity of the material.
-            </p>
-
-            <p>
-                The result is a range of industrial brass products engineered
-                for durability, corrosion resistance, and dependable
-                performance even in harsh operating environments.
+                Our finishing team grinds, polishes and refines each component to
+                meet {{ company.brand }} standards while preserving the strength
+                and integrity of the material. The result is a product range
+                engineered for durability, corrosion resistance and dependable
+                operation in harsh environments.
             </p>
         </div>
-
     </div>
 </section>
 
-<section class="container pb-5">
-    <div class="row g-4 text-center">
-        <div class="col-6 col-lg-3">
-            <h3 class="section-title">{{ company.years_in_business_display }}</h3>
-            <p class="text-muted mb-0">Years of Excellence</p>
+<section class="info-section info-section--alt">
+    <div class="container">
+        <div class="section-head">
+            <h2 class="section-title">NFC at a glance</h2>
+            <p class="section-subtitle">{{ company.marquee_text }}</p>
         </div>
-        <div class="col-6 col-lg-3">
-            <h3 class="section-title">{{ company.products_manufactured }}</h3>
-            <p class="text-muted mb-0">Products Manufactured</p>
-        </div>
-        <div class="col-6 col-lg-3">
-            <h3 class="section-title">{{ company.quality_guarantee }}%</h3>
-            <p class="text-muted mb-0">Quality Guarantee</p>
-        </div>
-        <div class="col-6 col-lg-3">
-            <h3 class="section-title">{{ company.clients_served }}</h3>
-            <p class="text-muted mb-0">Clients Served</p>
-        </div>
+
+        <dl class="info-stats">
+            {% for stat in company.stats %}
+            <div class="info-stat">
+                <dt>{{ stat.value }}{{ stat.suffix }}</dt>
+                <dd>{{ stat.label }}</dd>
+            </div>
+            {% endfor %}
+        </dl>
     </div>
-    <div class="row g-2 text-center mt-2">
-        <div class="col-12">
-            <p class="mb-1"><strong>Visit us:</strong> {{ company.address }}</p>
-            <p class="mb-1"><a href="{{ company.email_href }}">{{ company.email }}</a></p>
-            <p class="mb-0">
-                <a href="{{ company.phone_href }}">{{ company.phone_display }}</a> /
+</section>
+
+<section class="container info-page">
+    <div class="info-contact-panel">
+        <div>
+            <p class="info-eyebrow">{{ company.delivery_reach_claim }}</p>
+            <h2>Work with a trusted Zimbabwean manufacturer</h2>
+            <p class="info-contact-panel__text">
+                {{ company.quality_guarantee_text }} — {{ company.trusted_label }}
+            </p>
+            <div class="info-actions">
+                <a class="btn btn-outline-on-navy" href="{% url 'contact_page' %}">
+                    Request a quote
+                </a>
+            </div>
+        </div>
+
+        <div class="info-contact-list">
+            <p><strong>Visit us:</strong> {{ company.address }}</p>
+            <p><strong>Email:</strong> <a href="{{ company.email_href }}">{{ company.email }}</a></p>
+            <p>
+                <strong>Call:</strong>
+                <a href="{{ company.phone_href }}">{{ company.phone_display }}</a>
+                /
                 <a href="{{ company.phone_alt_href }}">{{ company.phone_alt_display }}</a>
             </p>
         </div>
     </div>
-    <p class="text-center text-muted mt-4 mb-0">{{ company.marquee_text }}</p>
 </section>
 
 {% endblock %}

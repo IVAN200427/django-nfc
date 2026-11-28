@@ -2,6 +2,7 @@ from datetime import date
 from urllib.parse import quote
 
 from django.contrib.auth import get_user_model
+from django.contrib.staticfiles import finders
 from django.template.loader import render_to_string
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -9,7 +10,13 @@ from django.contrib.staticfiles.storage import StaticFilesStorage
 from django.core import mail
 from django.utils import timezone
 from django.conf import settings
+from django.templatetags.static import static
 
+from .category_images import (
+    CATEGORY_TILE_FALLBACK_IMAGE,
+    CATEGORY_TILE_IMAGES,
+    get_category_tile_image,
+)
 from .forms import QuoteInquiryForm, ContactMessageForm
 from .models import Category, Product, QuoteInquiry, ContactMessage
 from .company_info import get_company_info
@@ -521,6 +528,69 @@ class CatalogPageTests(TestCase):
         self.assertIn('"brand": {', html)
         self.assertNotIn('"offers"', html)
         self.assertNotIn('"aggregateRating"', html)
+
+
+@STATIC_OVERRIDE
+class CategoryTileImageTests(TestCase):
+    def test_all_mapped_tile_images_exist(self):
+        for slug, path in CATEGORY_TILE_IMAGES.items():
+            with self.subTest(slug=slug, path=path):
+                self.assertIsNotNone(finders.find(path), path)
+
+    def test_mapped_image_and_dimensions_are_used_on_homepage(self):
+        category = Category.objects.create(name="Stop cocks")
+        response = self.client.get(reverse("homepage"))
+        html = response.content.decode()
+        _, width, height = get_category_tile_image(category)
+
+        self.assertEqual(response.status_code, 200)
+        tile = next(
+            item for item in response.context["categories"]
+            if item.slug == category.slug
+        )
+        self.assertIn("15mm_RB_Stop_cock_WcAc3Nh.jpg", html)
+        self.assertIn("15mm_RB_Stop_cock_WcAc3Nh.jpg", tile.home_image_url)
+        self.assertIn(f'width="{width}"', html)
+        self.assertIn(f'height="{height}"', html)
+        self.assertIn('loading="lazy"', html)
+
+    def test_new_category_uses_first_product_image(self):
+        category = Category.objects.create(name="Brand New Range")
+        Product.objects.create(
+            category=category,
+            title="First Product With Photo",
+            inlet_size="15mm",
+            finish="Natural Brass",
+            technical_description="Fallback image test.",
+            image_path="catalog/images/products/Texas_swivel_shower.jpeg",
+        )
+        Product.objects.create(
+            category=category,
+            title="Second Product With Photo",
+            inlet_size="15mm",
+            finish="Natural Brass",
+            technical_description="Fallback image test.",
+            image_path="catalog/images/products/15MM_Sink_wall_mixer1.jpeg",
+        )
+
+        url, width, height = get_category_tile_image(category)
+        self.assertEqual(url, static("catalog/images/products/Texas_swivel_shower.jpeg"))
+        self.assertEqual((width, height), (720, 1080))
+
+    def test_new_category_without_images_uses_placeholder(self):
+        category = Category.objects.create(name="Empty Range")
+        Product.objects.create(
+            category=category,
+            title="Product Without Photo",
+            inlet_size="15mm",
+            finish="Natural Brass",
+            technical_description="Fallback placeholder test.",
+        )
+
+        url, width, height = get_category_tile_image(category)
+        self.assertEqual(url, static(CATEGORY_TILE_FALLBACK_IMAGE))
+        self.assertGreater(width, 0)
+        self.assertGreater(height, 0)
 
 
 class QuoteInquiryFormTests(TestCase):

@@ -51,7 +51,7 @@
       {% for category in categories %}
       <a class="category-card reveal delay-{{ forloop.counter }}" href="{% url 'category_products' category.slug %}">
         <span class="category-media">
-          <img src="{% static category.home_image_path %}" alt="" width="{{ category.home_image_width }}" height="{{ category.home_image_height }}" loading="lazy">
+          <img src="{{ category.home_image_url }}" alt="" width="{{ category.home_image_width }}" height="{{ category.home_image_height }}" loading="lazy">
         </span>
         <span class="category-body">
           <span class="category-kicker">Explore range</span>

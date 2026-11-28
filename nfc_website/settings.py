@@ -30,10 +30,16 @@ SECRET_KEY = config('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', cast=bool)
 
-# settings.py around line 32
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    'django-nfc.onrender.com',
+    'nfcindustrial.com',
+]
 
-# Temporary bypass for the client demo tunnel
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'keg-confident-slouchy.ngrok-free.dev', '.ngrok-free.dev', '*']
+render_hostname = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if render_hostname and render_hostname not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(render_hostname)
 
 # Application definition
 
@@ -221,9 +227,12 @@ if not DEBUG:
 
     
 
-    # Trust the ngrok secure link for form submissions
 CSRF_TRUSTED_ORIGINS = [
-    'https://keg-confident-slouchy.ngrok-free.dev',
     'https://django-nfc.onrender.com',
+    'https://nfcindustrial.com',
 ]
+if render_hostname:
+    render_origin = f'https://{render_hostname}'
+    if render_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(render_origin)
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')

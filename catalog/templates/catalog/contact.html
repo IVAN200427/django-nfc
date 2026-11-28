@@ -2,128 +2,205 @@
 {% load company_tags %}
 {% company_info as company %}
 
-{% block title %}
-Contact NFC Industrial
-{% endblock %}
+{% block title %}Contact {{ company.brand }}{% endblock %}
+
+{% block meta_description %}Contact {{ company.name }} for brass fittings, valves, taps, mixers and custom engineering enquiries.{% endblock %}
+
+{% block og_title %}Contact {{ company.brand }}{% endblock %}
+{% block og_description %}Speak with the {{ company.brand }} sales team about brass fittings, valves and engineered components.{% endblock %}
+{% block twitter_title %}Contact {{ company.brand }}{% endblock %}
+{% block twitter_description %}Speak with the {{ company.brand }} sales team about brass fittings, valves and engineered components.{% endblock %}
 
 {% block content %}
 
-<section class="container py-5">
-
-    <div class="row g-5">
-
-        <!-- CONTACT DETAILS -->
-        <div class="col-lg-5">
-
-            <h1 class="section-title">Contact Us</h1>
-
-            <p class="lead">
-                Reach out to our sales and support team for industrial product
-                inquiries.
+<section class="container info-page">
+    <div class="contact-layout">
+        <div>
+            <p class="info-eyebrow">Get in touch</p>
+            <h1 class="info-hero__title">Contact us</h1>
+            <p class="info-lede">
+                Our sales team can help with product selection, pricing,
+                availability and custom brass engineering requirements.
+            </p>
+            <p class="text-muted">
+                You can also send an enquiry through the form and we will respond
+                as soon as possible.
             </p>
 
-            <hr>
-
-            <h5>Office Address</h5>
-
-            <p>
-                {{ company.address_line_1 }}<br>
-                {{ company.address_line_2 }}
-            </p>
-
-            <h5>Email</h5>
-
-            <p>
-                <a href="{{ company.email_href }}">{{ company.email }}</a>
-            </p>
-
-            <h5>Phone</h5>
-
-            <p>
-                <a href="{{ company.phone_href }}">{{ company.phone_display }}</a> /
-                <a href="{{ company.phone_alt_href }}">{{ company.phone_alt_display }}</a>
-            </p>
-
-            {% if company.hours %}
-            <h5>Hours</h5>
-
-            <p>{{ company.hours }}</p>
-            {% endif %}
-
-        </div>
-
-        <!-- CONTACT FORM -->
-        <div class="col-lg-7">
-
-            <div class="card shadow border-0">
-
-                <div class="card-body p-4">
-
-                    <h3 class="mb-4">
-                        Send Us a Message
-                    </h3>
-
-                    <form method="POST" novalidate>
-
-                        {% csrf_token %}
-
-                        {{ form.website }}
-
-                        {% if form.errors %}
-                        <div class="alert alert-danger">
-                            Please correct the errors below and try again.
-                        </div>
-                        {% endif %}
-
-                        <div class="mb-3">
-                            {{ form.full_name }}
-                            {% for error in form.full_name.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
-                        </div>
-
-                        <div class="mb-3">
-                            {{ form.email }}
-                            {% for error in form.email.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
-                        </div>
-
-                        <div class="mb-3">
-                            {{ form.subject }}
-                            {% for error in form.subject.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
-                        </div>
-
-                        <div class="mb-4">
-                            {{ form.message }}
-                            {% for error in form.message.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
-                        </div>
-
-                        <button
-                            class="btn btn-nfc btn-lg w-100"
-                            type="submit">
-
-                            Send Message
-
-                        </button>
-
+            <div class="contact-details">
+                <div class="contact-detail">
+                    <span class="contact-detail__icon" aria-hidden="true">
+                        <i class="bi bi-geo-alt"></i>
+                    </span>
+                    <div class="contact-detail__body">
+                        <h2>Factory address</h2>
+                        <p>
+                            {{ company.address_line_1 }}<br>
+                            {{ company.address_line_2 }}
+                        </p>
                         <a
-                            href="{{ company.whatsapp_enquiry_url }}"
+                            href="{{ company.maps_url }}"
                             target="_blank"
-                            class="btn btn-whatsapp mt-3">
-
-                            <i class="fab fa-whatsapp me-2"></i>
-
-                            Chat with us on WhatsApp
-
+                            rel="noopener noreferrer"
+                        >
+                            View on maps
                         </a>
-
-                    </form>
-
+                    </div>
                 </div>
 
-            </div>
+                <div class="contact-detail">
+                    <span class="contact-detail__icon" aria-hidden="true">
+                        <i class="bi bi-envelope"></i>
+                    </span>
+                    <div class="contact-detail__body">
+                        <h2>Email</h2>
+                        <p><a href="{{ company.email_href }}">{{ company.email }}</a></p>
+                    </div>
+                </div>
 
+                <div class="contact-detail">
+                    <span class="contact-detail__icon" aria-hidden="true">
+                        <i class="bi bi-telephone"></i>
+                    </span>
+                    <div class="contact-detail__body">
+                        <h2>Phone</h2>
+                        <p>
+                            <a href="{{ company.phone_href }}">{{ company.phone_display }}</a>
+                            /
+                            <a href="{{ company.phone_alt_href }}">{{ company.phone_alt_display }}</a>
+                        </p>
+                        {% if company.hours %}
+                        <p>{{ company.hours }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <span class="contact-detail__icon" aria-hidden="true">
+                        <i class="bi bi-whatsapp"></i>
+                    </span>
+                    <div class="contact-detail__body">
+                        <h2>WhatsApp</h2>
+                        <p>
+                            <a
+                                href="{{ company.whatsapp_enquiry_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Chat with us on WhatsApp
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
 
-    </div>
+        <div class="contact-form-card">
+            <h2>Send us a message</h2>
+            <p class="text-muted">
+                Fields marked with an asterisk are required.
+            </p>
 
+            {% if form.errors %}
+            <div class="contact-error-summary" role="alert" tabindex="-1">
+                <h3>Please correct the errors below</h3>
+                <ul>
+                    {% if form.full_name.errors %}
+                    <li><a href="#{{ form.full_name.id_for_label }}">Full name</a></li>
+                    {% endif %}
+                    {% if form.email.errors %}
+                    <li><a href="#{{ form.email.id_for_label }}">Email address</a></li>
+                    {% endif %}
+                    {% if form.subject.errors %}
+                    <li><a href="#{{ form.subject.id_for_label }}">Subject</a></li>
+                    {% endif %}
+                    {% if form.message.errors %}
+                    <li><a href="#{{ form.message.id_for_label }}">Message</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <form method="post" class="contact-form" data-submit-once>
+                {% csrf_token %}
+
+                {{ form.website }}
+
+                <div class="contact-form-grid">
+                    <div class="contact-field">
+                        <label for="{{ form.full_name.id_for_label }}">
+                            Full name <span class="contact-required" aria-hidden="true">*</span>
+                        </label>
+                        {{ form.full_name }}
+                        <p class="contact-field__help" id="id_full_name_help">
+                            {{ form.full_name.help_text }}
+                        </p>
+                        <div class="contact-field__errors" id="id_full_name_errors">
+                            {% for error in form.full_name.errors %}
+                            <p class="contact-field__error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="{{ form.email.id_for_label }}">
+                            Email address <span class="contact-required" aria-hidden="true">*</span>
+                        </label>
+                        {{ form.email }}
+                        <p class="contact-field__help" id="id_email_help">
+                            {{ form.email.help_text }}
+                        </p>
+                        <div class="contact-field__errors" id="id_email_errors">
+                            {% for error in form.email.errors %}
+                            <p class="contact-field__error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="contact-field contact-field--full">
+                        <label for="{{ form.subject.id_for_label }}">
+                            Subject <span class="contact-required" aria-hidden="true">*</span>
+                        </label>
+                        {{ form.subject }}
+                        <p class="contact-field__help" id="id_subject_help">
+                            {{ form.subject.help_text }}
+                        </p>
+                        <div class="contact-field__errors" id="id_subject_errors">
+                            {% for error in form.subject.errors %}
+                            <p class="contact-field__error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="contact-field contact-field--full">
+                        <label for="{{ form.message.id_for_label }}">
+                            Message <span class="contact-required" aria-hidden="true">*</span>
+                        </label>
+                        {{ form.message }}
+                        <p class="contact-field__help" id="id_message_help">
+                            {{ form.message.help_text }}
+                        </p>
+                        <div class="contact-field__errors" id="id_message_errors">
+                            {% for error in form.message.errors %}
+                            <p class="contact-field__error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-actions contact-actions">
+                    <button
+                        class="btn btn-nfc btn-lg"
+                        type="submit"
+                        data-submit-button
+                        data-submitting-text="Sending..."
+                    >
+                        Send message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 </section>
 
 {% endblock %}

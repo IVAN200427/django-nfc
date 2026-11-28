@@ -1,4 +1,17 @@
 document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-submit-once]').forEach(function (form) {
+    form.addEventListener('submit', function () {
+      const submitButton = form.querySelector('[data-submit-button]');
+
+      if (!submitButton || submitButton.disabled) {
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = submitButton.dataset.submittingText || 'Sending...';
+    });
+  });
+
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cards = document.querySelectorAll('.product-card');
 

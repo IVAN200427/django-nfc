@@ -1,22 +1,17 @@
-from django.shortcuts import render, get_object_or_404, redirect
+from django.conf import settings
 from django.contrib import messages
 from django.core.mail import send_mail
-from django.conf import settings
-from django.urls import reverse
-from django.templatetags.static import static
-
-from .models import Category, Product
-from .forms import QuoteInquiryForm
-from django.db.models import Q
 from django.core.paginator import Paginator
-from .forms import (
-    QuoteInquiryForm,
-    ContactMessageForm)
-from .company_info import get_company_info
-
+from django.db.models import Q
 from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
-from .models import Product
+from django.templatetags.static import static
+from django.urls import reverse
+
+from .company_info import get_company_info
+from .forms import ContactMessageForm, QuoteInquiryForm
+from .models import Category, Product
 
 CATEGORY_HOME_IMAGES = {
     'basin-taps': ('catalog/images/home.jpeg', 1600, 1066),
@@ -280,13 +275,13 @@ MESSAGE:
             )
 
             customer_subject = (
-                'We Received Your Quote Inquiry - NFC Industrial'
+                f'We Received Your Quote Inquiry - {company["brand"]}'
             )
 
             customer_message = f"""
 Dear {inquiry.customer_name},
 
-Thank you for contacting Non-Ferrous Casting (NFC).
+Thank you for contacting {company["name"]}.
 
 We have received your inquiry regarding:
 
@@ -357,6 +352,8 @@ def about_page(request):
 
 def contact_page(request):
 
+    company = get_company_info()
+
     if request.method == 'POST':
 
         form = ContactMessageForm(request.POST)
@@ -364,8 +361,6 @@ def contact_page(request):
         if form.is_valid():
 
             contact_message = form.save()
-
-            # ADMIN EMAIL
 
             subject = (
                 f'New Contact Message - '
@@ -410,7 +405,7 @@ MESSAGE:
     context = {
         'form': form,
         'categories': Category.objects.all(),
-        'company': get_company_info(),
+        'company': company,
     }
 
     return render(

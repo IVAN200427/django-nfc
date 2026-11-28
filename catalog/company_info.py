@@ -8,10 +8,23 @@ def get_company_info():
     whatsapp_number = '263714719387'
     email = 'vumimoyo@gmail.com'
     address = '50 Galloway Road, Norton, Zimbabwe'
+    name = 'Non-Ferrous Casting (Pvt) Ltd'
+    brand = 'NFC Industrial'
 
     return {
-        'name': 'Non-Ferrous Casting (Pvt) Ltd',
-        'brand': 'NFC Industrial',
+        'name': name,
+        'brand': brand,
+        'default_title': f'{brand} | Brass Fittings & Industrial Valves',
+        'default_description': (
+            f'{name} manufactures premium brass plumbing fittings, industrial '
+            'valves, taps, mixers and precision-engineered castings in Zimbabwe.'
+        ),
+        'default_keywords': (
+            'brass fittings, industrial valves, plumbing fittings, taps, mixers, '
+            'engineering castings, Zimbabwe manufacturer, NFC Industrial'
+        ),
+        'default_og_image': 'catalog/images/hero-factory.webp',
+        'default_og_title': f'{brand} | Premium Brass Engineering',
         'founding_year': FOUNDING_YEAR,
         'years_in_business': years_in_business,
         'years_in_business_display': f'{years_in_business}+',

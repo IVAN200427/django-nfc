@@ -20,10 +20,11 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
-from catalog.sitemaps import ProductSitemap, CategorySitemap
+from catalog.sitemaps import CategorySitemap, ProductSitemap, StaticPagesSitemap
 from catalog.views import robots_txt
 
 sitemaps = {
+    'pages': StaticPagesSitemap,
     'products': ProductSitemap,
     'categories': CategorySitemap,
 }

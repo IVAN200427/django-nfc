@@ -1,28 +1,35 @@
-{% load static %}
+{% load static company_tags %}
+{% company_info as company %}
+{% url 'homepage' as homepage_path %}
+{% absolute_url request homepage_path as site_url %}
+{% canonical_url request as canonical %}
+{% static company.default_og_image as default_og_image_path %}
+{% absolute_url request default_og_image_path as default_og_image %}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>{% block title %}NFC Industrial Engineering{% endblock %}</title>
+  <title>{% block title %}{{ company.default_title }}{% endblock %}</title>
 
-  <meta name="description" content="{% block meta_description %}Industrial engineering solutions and industrial fittings from NFC Industrial.{% endblock %}">
-  <meta name="keywords" content="industrial fittings, engineering, valves, pipes, NFC Industrial">
-  <meta name="author" content="NFC Industrial">
+  <meta name="description" content="{% block meta_description %}{{ company.default_description }}{% endblock %}">
+  <meta name="keywords" content="{{ company.default_keywords }}">
+  <meta name="author" content="{{ company.brand }}">
+  <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{% block og_title %}NFC Industrial{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}Industrial engineering solutions from NFC Industrial{% endblock %}">
-  <meta property="og:image" content="{% block og_image %}{% endblock %}">
-  <meta property="og:url" content="{% block og_url %}{{ request.build_absolute_uri }}{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ company.default_og_title }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ company.default_description }}{% endblock %}">
+  <meta property="og:image" content="{% block og_image %}{{ default_og_image }}{% endblock %}">
+  <meta property="og:url" content="{% block og_url %}{{ canonical }}{% endblock %}">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{% block twitter_title %}NFC Industrial{% endblock %}">
-  <meta name="twitter:description" content="{% block twitter_description %}Industrial engineering solutions from NFC Industrial{% endblock %}">
-  <meta name="twitter:image" content="{% block twitter_image %}{% endblock %}">
+  <meta name="twitter:title" content="{% block twitter_title %}{{ company.default_og_title }}{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}{{ company.default_description }}{% endblock %}">
+  <meta name="twitter:image" content="{% block twitter_image %}{{ default_og_image }}{% endblock %}">
 
-  <link rel="canonical" href="{% block canonical_url %}{{ request.build_absolute_uri }}{% endblock %}">
+  <link rel="canonical" href="{% block canonical_url %}{{ canonical }}{% endblock %}">
   <link rel="icon" type="image/x-icon" href="{% static 'catalog/images/favicon.ico' %}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +48,22 @@
   <link rel="stylesheet" href="{% static 'catalog/css/homepage.css' %}">
   <link rel="stylesheet" href="{% static 'catalog/css/product_detail.css' %}">
   <link rel="stylesheet" href="{% static 'catalog/css/catalog_pages.css' %}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'catalog/css/info_pages.css' %}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "{{ company.name|escapejs }}",
+    "alternateName": "{{ company.brand|escapejs }}",
+    "url": "{{ site_url|escapejs }}",
+    "logo": "{{ default_og_image|escapejs }}",
+    "image": "{{ default_og_image|escapejs }}",
+    "description": "{{ company.default_description|escapejs }}",
+    "email": "{{ company.email|escapejs }}",
+    "telephone": "{{ company.phone_display|escapejs }}",
+    "address": "{{ company.address|escapejs }}"
+  }
+  </script>
   {% block structured_data %}{% endblock %}
 </head>
 

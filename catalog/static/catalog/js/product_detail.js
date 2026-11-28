@@ -7,9 +7,6 @@ document.addEventListener('DOMContentLoaded', function () {
       infoPanel.classList.add('is-visible');
     } else if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js-product-detail');
-      window.setTimeout(function () {
-        infoPanel.classList.add('is-visible');
-      }, 600);
       const infoObserver = new IntersectionObserver(function (entries, observer) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) {

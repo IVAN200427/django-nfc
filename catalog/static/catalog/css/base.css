@@ -157,17 +157,6 @@ img {
   max-width: var(--container-width);
 }
 
-.row.g-5 {
-  --bs-gutter-x: 0;
-  --bs-gutter-y: 0;
-  gap: var(--space-7);
-  margin: 0;
-}
-
-.row.g-5 > [class*="col-"] {
-  padding: 0;
-}
-
 .text-muted {
   color: var(--nfc-text-muted) !important;
 }

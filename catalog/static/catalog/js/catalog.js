@@ -8,12 +8,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.documentElement.classList.add('js-cards');
 
-  window.setTimeout(function () {
-    cards.forEach(function (card) {
-      card.classList.add('is-visible');
-    });
-  }, 600);
-
   const observer = new IntersectionObserver(function (entries, currentObserver) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) {

@@ -537,6 +537,12 @@ class CategoryTileImageTests(TestCase):
             with self.subTest(slug=slug, path=path):
                 self.assertIsNotNone(finders.find(path), path)
 
+    def test_basin_taps_uses_corrected_image(self):
+        self.assertEqual(
+            CATEGORY_TILE_IMAGES["basin-taps"],
+            "catalog/images/15mm RB Bip tap HU.jpeg",
+        )
+
     def test_mapped_image_and_dimensions_are_used_on_homepage(self):
         category = Category.objects.create(name="Stop cocks")
         response = self.client.get(reverse("homepage"))

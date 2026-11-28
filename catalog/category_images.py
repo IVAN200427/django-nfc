@@ -5,8 +5,8 @@ from django.templatetags.static import static
 from PIL import Image
 
 CATEGORY_TILE_IMAGES = {
-    # Basin Taps: client-selected brass waste photo.
-    'basin-taps': 'catalog/images/40mm laundry waste cp.jpeg',
+    # Basin Taps: client-selected Bip tap photo.
+    'basin-taps': 'catalog/images/15mm RB Bip tap HU.jpeg',
     # Shower Fittings: client-selected swivel shower photo.
     'shower-fittings': 'catalog/images/products/Texas_swivel_shower.jpeg',
     # Stop cocks: client-selected stop cock photo.

@@ -2,6 +2,7 @@ from datetime import date
 from urllib.parse import quote
 
 from django.contrib.auth import get_user_model
+from django.template.loader import render_to_string
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.contrib.staticfiles.storage import StaticFilesStorage
@@ -587,3 +588,234 @@ class ContactMessageFormTests(TestCase):
         form = ContactMessageForm(data={"website": "spam"})
         self.assertFalse(form.is_valid())
         self.assertIn("website", form.errors)
+
+    def test_form_fields_are_accessible(self):
+        form = ContactMessageForm()
+
+        self.assertEqual(form.fields["full_name"].widget.attrs["autocomplete"], "name")
+        self.assertEqual(form.fields["email"].widget.input_type, "email")
+        self.assertEqual(form.fields["email"].widget.attrs["autocomplete"], "email")
+
+        for name in ("full_name", "email", "subject", "message"):
+            attrs = form.fields[name].widget.attrs
+            self.assertIn("aria-describedby", attrs)
+            self.assertEqual(attrs["required"], "required")
+
+    def test_form_errors_are_friendly(self):
+        form = ContactMessageForm(data={"email": "not-an-email"})
+        self.assertFalse(form.is_valid())
+        self.assertIn("Please enter a valid email address.", form.errors["email"])
+
+
+@STATIC_OVERRIDE
+class PhaseFivePageTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.category = Category.objects.create(name="Stop Cocks")
+        cls.product = Product.objects.create(
+            category=cls.category,
+            title="Phase Five Test Stop Cock",
+            inlet_size="15mm",
+            finish="Natural Brass",
+            technical_description="A test product for Phase Five SEO checks.",
+        )
+
+    def test_about_page_uses_central_company_facts(self):
+        company = get_company_info()
+        html = self.client.get(reverse("about_page")).content.decode()
+
+        for key in (
+            "name",
+            "brand",
+            "hero_lede",
+            "about_supply_copy",
+            "manufacturing_excellence",
+            "marquee_text",
+            "address",
+            "email",
+            "phone_display",
+        ):
+            self.assertIn(company[key], html)
+
+        self.assertIn("info-hero__grid", html)
+        self.assertIn("info-stats", html)
+        self.assertIn("molding.jpeg", html)
+        self.assertIn("finishing.jpeg", html)
+        self.assertNotIn("<style", html)
+        self.assertNotIn(" style=", html)
+
+    def test_contact_page_form_is_accessible(self):
+        html = self.client.get(reverse("contact_page")).content.decode()
+
+        self.assertIn('data-submit-once', html)
+        self.assertIn('data-submit-button', html)
+        self.assertIn('aria-describedby="id_full_name_help id_full_name_errors"', html)
+        self.assertIn('aria-describedby="id_email_help id_email_errors"', html)
+        self.assertIn('aria-describedby="id_subject_help id_subject_errors"', html)
+        self.assertIn('aria-describedby="id_message_help id_message_errors"', html)
+        self.assertIn("bi bi-whatsapp", html)
+        self.assertNotIn("fa-whatsapp", html)
+        self.assertNotIn("<style", html)
+
+    def test_contact_invalid_post_shows_accessible_error_summary(self):
+        response = self.client.post(reverse("contact_page"), {})
+        html = response.content.decode()
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Please correct the errors below", html)
+        self.assertIn('role="alert"', html)
+        self.assertIn('href="#id_full_name"', html)
+        self.assertIn('aria-invalid="true"', html)
+
+    def test_contact_success_message_is_visible_after_redirect(self):
+        response = self.client.post(
+            reverse("contact_page"),
+            {
+                "full_name": "Jane Doe",
+                "email": "jane@example.com",
+                "subject": "Custom fittings",
+                "message": "Please quote 20 brass stop cocks.",
+            },
+            follow=True,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Your message has been sent successfully.")
+        self.assertEqual(ContactMessage.objects.count(), 1)
+
+    def test_canonical_and_og_urls_ignore_query_strings(self):
+        html = self.client.get(reverse("homepage") + "?q=brass&page=2").content.decode()
+
+        self.assertIn('<link rel="canonical" href="http://testserver/">', html)
+        self.assertIn('<meta property="og:url" content="http://testserver/">', html)
+        self.assertNotIn('canonical" href="http://testserver/?', html)
+
+    def test_footer_uses_scoped_grid_without_bootstrap_gutter_overflow(self):
+        html = self.client.get(reverse("homepage")).content.decode()
+        self.assertIn("footer-grid", html)
+        self.assertIn("footer-bottom-row", html)
+        self.assertNotIn("row g-5", html)
+
+    def test_default_og_image_and_organization_schema_are_present(self):
+        company = get_company_info()
+        html = self.client.get(reverse("homepage")).content.decode()
+
+        self.assertIn(
+            '<meta property="og:image" content="http://testserver/static/catalog/images/hero-factory.webp">',
+            html,
+        )
+        self.assertIn('<meta name="twitter:image" content="http://testserver/static/catalog/images/hero-factory.webp">', html)
+        self.assertIn('"@type": "Organization"', html)
+        self.assertIn('"url": "http://testserver/"', html)
+        self.assertIn(company["name"], html)
+        self.assertIn(company["email"], html)
+        self.assertIn(company["phone_display"], html)
+
+    def test_error_pages_are_themed(self):
+        request = self.client.get(reverse("homepage")).wsgi_request
+
+        not_found = self.client.get("/definitely-not-a-page/")
+        forbidden_html = render_to_string("403.html", request=request)
+        server_error_html = render_to_string("500.html")
+
+        self.assertEqual(not_found.status_code, 404)
+        self.assertIn("Page not found", not_found.content.decode())
+        self.assertIn("error-page", not_found.content.decode())
+        self.assertIn("Access denied", forbidden_html)
+        self.assertIn("error-page", forbidden_html)
+        self.assertIn(reverse("homepage"), forbidden_html)
+        self.assertIn("Something went wrong", server_error_html)
+        self.assertIn('name="robots" content="noindex, nofollow"', server_error_html)
+
+    def test_sitemap_includes_static_pages_and_uses_https(self):
+        html = self.client.get("/sitemap.xml").content.decode()
+
+        for url_name in (
+            "homepage",
+            "about_page",
+            "contact_page",
+            "privacy_policy",
+            "terms_conditions",
+        ):
+            self.assertIn(reverse(url_name), html)
+
+        self.assertIn("<loc>https://testserver/</loc>", html)
+
+    def test_robots_disallows_admin(self):
+        response = self.client.get("/robots.txt")
+        self.assertContains(response, "Disallow: /admin/")
+        self.assertContains(response, "Sitemap: http://testserver/sitemap.xml")
+
+
+@STATIC_OVERRIDE
+class AdminSurfaceTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = get_user_model().objects.create_superuser(
+            username="nfc-admin",
+            email="admin@example.com",
+            password="test-pass-123",
+        )
+        cls.category = Category.objects.create(name="Bath Mixers")
+        cls.product = Product.objects.create(
+            category=cls.category,
+            title="Admin Test Mixer",
+            inlet_size="15mm",
+            finish="Polished Chrome",
+            technical_description="A test product for admin pages.",
+            is_featured=True,
+        )
+        cls.quote = QuoteInquiry.objects.create(
+            product=cls.product,
+            customer_name="Quote Customer",
+            company_name="Quote Co",
+            email="quote@example.com",
+            phone_number="0712345678",
+            message="Please send a quote.",
+        )
+        cls.contact = ContactMessage.objects.create(
+            full_name="Contact Customer",
+            email="contact@example.com",
+            subject="Question",
+            message="Please contact me.",
+        )
+
+    def setUp(self):
+        self.client.force_login(self.user)
+
+    def test_admin_changelists_load(self):
+        for url_name in (
+            "admin:catalog_category_changelist",
+            "admin:catalog_product_changelist",
+            "admin:catalog_quoteinquiry_changelist",
+            "admin:catalog_contactmessage_changelist",
+        ):
+            with self.subTest(url_name=url_name):
+                self.assertEqual(self.client.get(reverse(url_name)).status_code, 200)
+
+    def test_admin_change_forms_load(self):
+        change_urls = (
+            ("admin:catalog_category_change", [self.category.pk]),
+            ("admin:catalog_product_change", [self.product.pk]),
+            ("admin:catalog_quoteinquiry_change", [self.quote.pk]),
+            ("admin:catalog_contactmessage_change", [self.contact.pk]),
+        )
+
+        for url_name, args in change_urls:
+            with self.subTest(url_name=url_name):
+                self.assertEqual(
+                    self.client.get(reverse(url_name, args=args)).status_code,
+                    200,
+                )
+
+    def test_admin_uses_central_branding_without_hard_coded_badge_colours(self):
+        company = get_company_info()
+        index_html = self.client.get(reverse("admin:index")).content.decode()
+        changelist_html = self.client.get(
+            reverse("admin:catalog_product_changelist")
+        ).content.decode()
+
+        self.assertIn(company["brand"], index_html)
+        self.assertIn("Featured", changelist_html)
+        self.assertNotIn("#198754", changelist_html)
+        self.assertNotIn("#6c757d", changelist_html)
